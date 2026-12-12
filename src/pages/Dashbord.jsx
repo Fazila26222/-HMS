@@ -1,8 +1,15 @@
-import PatientAreaChart from "../components/charts/PatientAreaChart";
-import PatientBarChart from "../components/charts/PatientBarChart";
+
 import StatCard from "../components/StatCard";
 import { cards } from "../data/DashData";
-
+import { secondCard } from "../data/DashData";
+import TodayAppoiment from "../components/TodayAppoiment";
+import BedOccup from "../components/BedOccup";
+import MedStock from "../components/MedStock"
+import BloodBank from "../components/BloodBank"
+import YearIncomeChart from "../components/YearIncomeChart";
+import MonthIncomeChart from "../components/MonthIncomeChart";
+import RecentActivity from "../components/RecentActivity";
+import StaffAttendance from "../components/StaffAttendance";
 export default function Dashbord() {
   return (
     <div>
@@ -11,17 +18,28 @@ export default function Dashbord() {
         <StatCard
           key={card.id}
           titel={card.titel}
-          count={card.count}
-          icon={card.icon}
-          color={card.color}
-          iconColor={card.iconColor}
+          number={card.number}
+          description={card.description}
+          chartColor={card.chartColor}
+          chartData={card.chartData}
         />
       ))}
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-5">
-        <PatientAreaChart />
-        <PatientBarChart />
-
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+        <TodayAppoiment data={secondCard[0]}/>
+        <BedOccup data={secondCard[1]}/>
+        <MedStock data ={secondCard[2]}/>
+        <BloodBank data={secondCard[3]}/>
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
+        <YearIncomeChart />
+        <MonthIncomeChart />
+      </div>
+      <div className="lg:col-span-2">
+        <RecentActivity />
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
+        <StaffAttendance />
       </div>
     </div>
   );

@@ -4,7 +4,6 @@ import { NavLink } from "react-router";
 import profile from "../assets/profile.jpg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faXmark,
   faGauge,
   faUserDoctor,
   faUsers,
@@ -31,6 +30,7 @@ import {
   faGear,
   faUserCircle,
   faFileLines,
+  faDroplet,
 } from "@fortawesome/free-solid-svg-icons";
 
 export default function Sidebar({ open }) {
@@ -40,18 +40,18 @@ export default function Sidebar({ open }) {
   };
   return (
     <aside
-      className={`${open ? "w-64 p-4" : "w-0 p-0"} shrink-0 h-full 
+      className={`${open ? "w-64 p-4" : "w-12 p-3"} shrink-0 h-full 
     overflow-y-auto overflow-x-hidden bg-white shadow-md rounded-lg 
     flex flex-col
     `}
     >
-      <h3 className="text-2xl font-bold mb-5">Main</h3>
+      <h3 className="text-2xl font-bold ml-6 p-3 text-center">Main</h3>
       <div className="flex gap-3 flex-col text-gray-500 ">
         <NavLink
           to="/"
           end
           className="hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1 
-          cursor-pointer gap-3 flex items-center"
+          cursor-pointer gap-4 flex items-center whitespace-nowrap"
           >
             <FontAwesomeIcon icon={faGauge} />
             Dashboard
@@ -64,14 +64,14 @@ export default function Sidebar({ open }) {
                 className="flex items-center justify-between whitespace-nowrap hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
-              <div className="flex items-center gap-3 whitespace-nowrap">
+              <div className="flex items-center gap-4 whitespace-nowrap">
                 <FontAwesomeIcon icon={faHospital} />
                 Hospital Menagement
               </div>
               <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "hospital" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
                   <NavLink
                     to="/doctors"
@@ -127,14 +127,14 @@ export default function Sidebar({ open }) {
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4 whitespace-nowrap">
                 <FontAwesomeIcon icon={faFlask} />
                 Medical Services
               </div>
               <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "medical" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
                   <NavLink
                     to="/medicalrecords"
@@ -157,6 +157,13 @@ export default function Sidebar({ open }) {
                     <FontAwesomeIcon icon={faFlask} />
                     Laboratory
                   </NavLink>
+                  <NavLink
+                    to="/laboratory"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                  >
+                    <FontAwesomeIcon icon={faDroplet} />
+                    Blood Bank
+                  </NavLink>
                 </li>
               </ul>
             )}
@@ -170,25 +177,25 @@ export default function Sidebar({ open }) {
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4 whitespace-nowrap">
                 <FontAwesomeIcon icon={faHospital} />
                 Hospital Resources
               </div>
               <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "hospitalResourcs" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1 ">
                 <li>
                   <NavLink
                     to="/bedmanagement"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-2 whitespace-nowrap"
                   >
                     <FontAwesomeIcon icon={faBed} />
                     BedManagement
                   </NavLink>
                   <NavLink
                     to="/wards"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-2 whitespace-nowrap"
                   >
                     <FontAwesomeIcon icon={faHospital} />
                     Wards
@@ -206,14 +213,14 @@ export default function Sidebar({ open }) {
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faUsers} />
                 Human Resources
               </div>
               <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "humanresources" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
                   <NavLink
                     to="/users"
@@ -263,14 +270,14 @@ export default function Sidebar({ open }) {
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faCommentAlt} />
                 Communication
               </div>
               <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "Communication" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
                   <NavLink
                     to="/chat"
@@ -306,14 +313,14 @@ export default function Sidebar({ open }) {
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faMoneyBill1Wave} />
                 Finance
               </div>
               <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "Finance" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
                   <NavLink
                     to="/invoice"
@@ -349,14 +356,14 @@ export default function Sidebar({ open }) {
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faFileLines} />
                 Reports
               </div>
               <FontAwesomeIcon icon={faChevronDown} className="text-sm" />
             </div>
             {openMenu === "Report" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
                   <NavLink
                     to="/reports"
@@ -387,7 +394,7 @@ export default function Sidebar({ open }) {
       </div>
       <div className="mt-auto border-t p-3">
         {/* User Profile */}
-        <div className="flex items-center rounded-lg shadow-gray-600 p-2 justify-between bg-gray-100 w-full min-w-0 gap-1">
+        <div className="flex items-center rounded-lg shadow-gray-600 p-2 justify-between bg-gray-100 w-full min-w-0 gap-1 ml-2">
           <div>
             <img src={profile} alt="profile"
             className="w-10 h-10 rounded-full object-cover shrink-0"
