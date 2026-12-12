@@ -1,10 +1,10 @@
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
 import { useState, useEffect } from "react";
-import Dashbord from "../pages/Dashbord.jsx";
+import { Outlet } from "react-router";
 
 export default function Layout() {
-//open in phonesize,laptop, and tablet size, close in phone sizes
+  // open on tablet and laptop sizes, closed on phone sizes
   const [open, setOpen] = useState(window.innerWidth >= 768);
 
   useEffect(() => {
@@ -15,17 +15,15 @@ export default function Layout() {
   }, []);
 
   return (
-    <>
-      <div className="h-screen flex flex-col overflow-hidden bg-white dark:bg-gray-950">
-        <Navbar setOpen={setOpen} />
-        <div className="flex flex-1 min-h-0 relative">
-          <Sidebar open={open} setOpen={setOpen} />
+    <div className="h-screen flex flex-col overflow-hidden bg-white dark:bg-gray-950">
+      <Navbar setOpen={setOpen} />
+      <div className="flex flex-1 min-h-0 relative">
+        <Sidebar open={open} setOpen={setOpen} />
 
-          <main className="flex-1 min-w-0 overflow-y-auto bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-2 sm:p-4 md:p-6">
-            <Dashbord />
-          </main>
-        </div>
+        <main className="flex-1 min-w-0 overflow-y-auto bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-2 sm:p-4 md:p-6">
+          <Outlet />
+        </main>
       </div>
-    </>
+    </div>
   );
 }
