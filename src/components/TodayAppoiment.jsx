@@ -6,8 +6,8 @@ export default function SecondCard({data}) {
   return (
     <div className=' bg-white hover:bg-gray-100 cursor-pointer shadow-sm rounded-lg p-5 border border-gray-200'>
       <div className="text-gray-500 text-sm whitespace-nowrap">
-       <h3> <FontAwesomeIcon icon={faCalendar} className="text-blue-600 p-2 rounded-lg bg-blue-200"/>
-      <span className="ml-1">{title} <span><button className="text-green-600 ml-2">View</button></span></span>  
+       <h3> <FontAwesomeIcon icon={faCalendar} className="text-blue-600 p-1 rounded-lg bg-blue-200"/>
+      <span className="ml-1">{title} <span><button className="text-green-600">View</button></span></span>  
        </h3></div>
       
        <h2 className='text-sm font-bold text-gray-900 mt-2 whitespace-nowrap'>

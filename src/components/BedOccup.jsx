@@ -6,7 +6,7 @@ export default function BedOccup({data}) {
   return (
     <div className=' bg-white hover:bg-gray-100 cursor-pointer shadow-sm rounded-lg p-5 border border-gray-200'>
           <div className="text-gray-500 text-sm whitespace-nowrap">
-           <h3> <FontAwesomeIcon icon={faBed} className="text-green-600 p-2 rounded-lg bg-green-200"/>
+           <h3> <FontAwesomeIcon icon={faBed} className="text-green-600 p-1 rounded-lg bg-green-200"/>
           <span className="ml-1">{title} <span className="text-green-600 ml-10">54</span></span>  
            </h3>
            </div>

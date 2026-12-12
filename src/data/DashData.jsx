@@ -102,247 +102,119 @@ const secondCard = [
     thisWeek:12
   }
 ];
-
-{
-  /* dashbord area chart */
-}
-const Chartdata = [
-  {
-    month: "Jan",
-    patients: 40,
-    discharged: 20,
-  },
-  {
-    month: "Feb",
-    patients: 80,
-    discharged: 50,
-  },
-  {
-    month: "Mar",
-    patients: 90,
-    discharged: 30,
-  },
-  {
-    month: "Apr",
-    patients: 60,
-    discharged: 40,
-  },
-  {
-    month: "May",
-    patients: 70,
-    discharged: 40,
-  },
-  {
-    month: "Jun",
-    patients: 30,
-    discharged: 20,
-  },
-  {
-    month: "July",
-    patients: 78,
-    discharged: 35,
-  },
-  {
-    month: "Aug",
-    patients: 120,
-    discharged: 80,
-  },
-  {
-    month: "Sep",
-    patients: 50,
-    discharged: 20,
-  },
-  {
-    month: "Oct",
-    patients: 65,
-    discharged: 40,
-  },
-  {
-    month: "Nov",
-    patients: 85,
-    discharged: 30,
-  },
-  {
-    month: "Dec",
-    patients: 100,
-    discharged: 50,
-  },
-];
-{
-  /* dashbord bar chart */
-}
-
-const Bardata = [
-  {
-    month: "Jan",
-    ICU: 34,
-    OPD: 20,
-    Total: 54,
-  },
-  {
-    month: "Feb",
-    ICU: 43,
-    OPD: 35,
-    Total: 78,
-  },
-  {
-    month: "Mar",
-    ICU: 50,
-    OPD: 20,
-    Total: 70,
-  },
-  {
-    month: "Apr",
-    ICU: 34,
-    OPD: 30,
-    Total: 64,
-  },
-  {
-    month: "May",
-    ICU: 65,
-    OPD: 15,
-    Total: 80,
-  },
-  {
-    month: "Jun",
-    ICU: 34,
-    OPD: 20,
-    Total: 54,
-  },
-  {
-    month: "Jul",
-    ICU: 43,
-    OPD: 20,
-    Total: 63,
-  },
-  {
-    month: "Aug",
-    ICU: 34,
-    OPD: 40,
-    Total: 74,
-  },
-  {
-    month: "Sep",
-    ICU: 40,
-    OPD: 20,
-    Total: 60,
-  },
-  {
-    month: "Oct",
-    ICU: 34,
-    OPD: 20,
-    Total: 54,
-  },
-  {
-    month: "Nov",
-    ICU: 63,
-    OPD: 20,
-    Total: 83,
-  },
-  {
-    month: "Dec",
-    ICU: 50,
-    OPD: 20,
-    Total: 70,
-  },
-];
-{
-  /* Recent Appointments */
-}
-const RecentAppointment = [
+{/*recent Activity */}
+const recentActivityData = [
   {
     id:1,
-    PatientName: "Ahmad",
-    DoctorName: "Dr.Ali",
-    Department: "Cardiology",
-    Date: "12/12/2026",
-    Time: "09:00Am",
-    Status: "Completed",
+    user: "Fazila Ahmadi (Patient)",
+    action:"posted bill payment",
+    detail:"#TXN-12751",
+    module:"CASH",
+    amount:"$166",
+    time:"just now"
   },
   {
     id:2,
-    PatientName: "Fatima",
-    DoctorName: "Dr.Yaser",
-    Department: "Dermatology",
-    Date: "12/12/2026",
-    Time: "09:30Am",
-    Status: "Pending",
+    user: "Hajer Alizada (Doctor)",
+    action:"posted bill payment",
+    detail:"#TXN-12034",
+    module:"CASH",
+    amount:"$177",
+    time:"just now"
   },
   {
     id:3,
-    PatientName: "Marzya",
-    DoctorName: "Dr.Maryam",
-    Department: "Orthopedics",
-    Date: "12/12/2026",
-    Time: "11:00Am",
-    Status: "Cancelled",
+    user: "Sharara Nadiry (Nurse)",
+    action:"posted bill payment",
+    detail:"#TXN-8850",
+    module:"CASH",
+    amount:" $121",
+    time:"just now"
   },
   {
     id:4,
-    PatientName: "Zhara",
-    DoctorName: "Dr.Ahmad",
-    Department: "Neurology",
-    Date: "12/12/2026",
-    Time: "01:00Am",
-    Status: "Pending",
+    user: "Bashir Hussain (Doctor)",
+    action:"posted bill payment",
+    detail:"#TXN-6750",
+    module:"CASH",
+    amount:" $200",
+    time:"just now"
   },
   {
     id:5,
-    PatientName: "Hamidullah",
-    DoctorName: "Dr.Omar",
-    Department: "Pediatrics",
-    Date: "12/12/2026",
-    Time: "02:00Am",
-    Status: "Pending",
+    user: "Ali Ahmadi (Nurse)",
+    action:"posted bill payment",
+    detail:"#TXN-8790",
+    module:"CASH",
+    amount:" $191",
+    time:"just now"
   },
-];
- /* Recent Patients */
+  {
+    id:3,
+    user: "Zahra Ahmadi (Patinet)",
+    action:"posted bill payment",
+    detail:"#TXN-1250",
+    module:"CASH",
+    amount:" $150",
+    time:"just now"
+  },
+]
+ {/*stff Attendance Dtat */}
 
- const RecentPatient = [
+ const SAData =[
   {
     id:1,
-    PatientName: "Fazila Ahmadi",
-    PatienID: "P-1025",
-    Gender: "Female",
-    Age:"30",
-    Phone:"0774480184",
-    Date: "12/12/2026",
+    role:"Doctor",
+    total:4,
+    present:4
   },
   {
     id:2,
-    PatientName: "Sharara Nadiry",
-    PatienID: "P-1024",
-    Gender: "Female",
-    Age:"28",
-    Phone:"0774480234",
-    Date: "12/12/2026",
+    role:"Nurse",
+    total:2,
+    present:2
   },
   {
     id:3,
-    PatientName: "Hajer Alizada",
-    PatienID: "P-1023",
-    Gender: "Female",
-    Age:"27",
-    Phone:"0774234184",
-    Date: "12/12/2026",
+    role:"Admin",
+    total:1,
+    present:1
   },
   {
     id:4,
-    PatientName: "Ali Ahmadi",
-    PatienID: "P-1022",
-    Gender: "Male",
-    Age:"32",
-    Phone:"0774780184",
-    Date: "12/12/2026",
+    role:"Accountant",
+    total:1,
+    present:1
   },
   {
     id:5,
-    PatientName: "Shayan Ahmadi",
-    PatienID: "P-1021",
-    Gender: "Male",
-    Age:"18",
-    Phone:"0774234184",
-    Date: "12/12/2026",
+    role:"Pharmacist",
+    total:1,
+    present:1
+  },
+  {
+    id:6,
+    role:"Pathologist",
+    total:1,
+    present:1
+  },
+  {
+    id:7,
+    role:"Radiologist",
+    total:1,
+    present:1
+  },
+  {
+    id:8,
+    role:"Super Admin",
+    total:1,
+    present:1
+  },
+  {
+    id:9,
+    role:"Receptionist",
+    total:1,
+    present:1
   },
  ]
-export { cards,secondCard ,Chartdata, Bardata, RecentAppointment, RecentPatient };
+export { cards,secondCard, recentActivityData, SAData };

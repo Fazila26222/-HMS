@@ -4,7 +4,6 @@ import { NavLink } from "react-router";
 import profile from "../assets/profile.jpg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faXmark,
   faGauge,
   faUserDoctor,
   faUsers,
@@ -31,6 +30,7 @@ import {
   faGear,
   faUserCircle,
   faFileLines,
+  faDroplet,
 } from "@fortawesome/free-solid-svg-icons";
 
 export default function Sidebar({ open }) {
@@ -156,6 +156,13 @@ export default function Sidebar({ open }) {
                   >
                     <FontAwesomeIcon icon={faFlask} />
                     Laboratory
+                  </NavLink>
+                  <NavLink
+                    to="/laboratory"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                  >
+                    <FontAwesomeIcon icon={faDroplet} />
+                    Blood Bank
                   </NavLink>
                 </li>
               </ul>

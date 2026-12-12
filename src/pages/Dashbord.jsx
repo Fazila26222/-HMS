@@ -1,5 +1,4 @@
-import PatientAreaChart from "../components/charts/PatientAreaChart";
-import PatientBarChart from "../components/charts/PatientBarChart";
+
 import StatCard from "../components/StatCard";
 import { cards } from "../data/DashData";
 import { secondCard } from "../data/DashData";
@@ -9,6 +8,8 @@ import MedStock from "../components/MedStock"
 import BloodBank from "../components/BloodBank"
 import YearIncomeChart from "../components/YearIncomeChart";
 import MonthIncomeChart from "../components/MonthIncomeChart";
+import RecentActivity from "../components/RecentActivity";
+import StaffAttendance from "../components/StaffAttendance";
 export default function Dashbord() {
   return (
     <div>
@@ -33,6 +34,12 @@ export default function Dashbord() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
         <YearIncomeChart />
         <MonthIncomeChart />
+      </div>
+      <div className="lg:col-span-2">
+        <RecentActivity />
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
+        <StaffAttendance />
       </div>
     </div>
   );
