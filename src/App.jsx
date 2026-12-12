@@ -1,13 +1,24 @@
-import React, { useState } from "react";
-import { BrowserRouter } from "react-router";
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router";
 import Layout from "./components/Layout.jsx";
+import Dashbord from "./Pages/Dashbord.jsx";
+import Chat from "./Pages/Chat";
+import Email from "./Pages/Email";
+
 export default function App() {
-  const [open, setOpen] = useState(true);
   return (
-    <>
-      <BrowserRouter>
-       <Layout />
-      </BrowserRouter>
-    </>
+    
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Dashbord />} />
+          <Route path="/chat" element={<Chat />}
+           />
+          <Route path="/email" element={<Email />}
+           /> 
+        </Route>
+      </Routes>
+    </BrowserRouter>
+   
   );
 }
