@@ -21,7 +21,7 @@ export default function Layout() {
         <div className="flex flex-1 min-h-0 relative">
           <Sidebar open={open} setOpen={setOpen} />
 
-          <main className="flex-1 min-w-0 overflow-y-auto bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-2 sm:p-4 md:p-6">
+          <main className="flex-1 min-w-0 overflow-y-auto bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-2 sm:p-4 md:p-6">
             <Dashbord />
           </main>
         </div>

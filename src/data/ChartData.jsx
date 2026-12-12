@@ -1,0 +1,104 @@
+{/*year income data */}
+const yearIncomeData = [
+    {
+        month:"Jan",
+        income:12000,
+        expense:8000
+    },
+     {
+        month:"Feb",
+        income:15000,
+        expense:9000
+    },
+     {
+        month:"Mar",
+        income:18000,
+        expense:11000
+    },
+     {
+        month:"Apr",
+        income:14000,
+        expense:10000
+    },
+     {
+        month:"May",
+        income:22000,
+        expense:13000
+    },
+     {
+        month:"Jun",
+        income:25000,
+        expense:15000
+    },
+     {
+        month:"Jul",
+        income:20000,
+        expense:16000
+    },
+     {
+        month:"Aug",
+        income:23000,
+        expense:14000
+    },
+     {
+        month:"Sep",
+        income:17000,
+        expense:12000
+    },
+     {
+        month:"Oct",
+        income:20000,
+        expense:18000
+    },
+     {
+        month:"Nov",
+        income:24000,
+        expense:16000
+    },
+     {
+        month:"Dec",
+        income:22000,
+        expense:17000
+    },
+     
+]
+{/*month income data */}
+
+const monthIncomeData = [
+    {
+        name:"OPD",
+        value:9203,
+        color:"#2675e8"
+    },
+    {
+        name:"IPD",
+        value:800,
+        color:"#239b77"
+    },
+    {
+        name:"Pharmacy",
+        value:13205,
+        color:"#196a9a"
+    },
+    {
+        name:"Pathology",
+        value:2801,
+        color:"#f2a51a"
+    },
+   {
+        name:"Radiology",
+        value:2801,
+        color:"#8254b8"
+    },
+    {
+        name:"Blood Bank",
+        value:2001,
+        color:"#b04db5"
+    },
+    {
+        name:"Income",
+        value:7202,
+        color:"#f36b38"
+    },
+]
+export {yearIncomeData, monthIncomeData}
