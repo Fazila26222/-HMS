@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { supabase } from "../client";
-const BLUE = "#2f7cff";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { api } from "../client";
 
+const BLUE = "#2f7cff";
 
 const MY_EMAIL = "admin@newlife.com";
 
-/* Where doctor / patient / staff emails come from in Supabase.
-   Change table and column names to match your own tables. */
+/* Where doctor / patient / staff emails come from (tables in db.json).
+   Change table and column names to match your own data. */
 const CONTACT_SOURCES = [
   { table: "doctors",  label: "Doctor",  nameCol: "name", emailCol: "email" },
   { table: "patients", label: "Patient", nameCol: "name", emailCol: "email" },
@@ -19,6 +19,11 @@ const FOLDERS = [
   { id: "sent",  label: "Sent" },
   { id: "trash", label: "Trash" },
 ];
+
+/* attachment limits (files are stored inside db.json as base64) */
+const MAX_FILES = 5;
+const MAX_FILE_BYTES = 2 * 1024 * 1024; // 2 MB each
+const ACCEPTED = ".pdf,.png,.jpg,.jpeg,.doc,.docx,.txt";
 
 /* ---------- icons ---------- */
 const Icon = ({ d, className = "w-4 h-4" }) => (
@@ -36,6 +41,8 @@ const icons = {
   refresh: "M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5",
   search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3",
   close: "M18 6L6 18M6 6l12 12",
+  clip: "M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5",
+  download: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3",
 };
 
 /* ---------- helpers ---------- */
@@ -47,7 +54,20 @@ const formatWhen = (iso, long = false) => {
     : d.toLocaleDateString([], { month: "short", day: "numeric" });
 };
 
-const emptyCompose = { to: [], toInput: "", subject: "", body: "" };
+const formatSize = (bytes = 0) =>
+  bytes < 1024 * 1024
+    ? `${Math.max(1, Math.round(bytes / 1024))} KB`
+    : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+
+const readAsDataUrl = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error(`Could not read "${file.name}".`));
+    reader.readAsDataURL(file);
+  });
+
+const emptyCompose = { to: [], toInput: "", subject: "", body: "", attachments: [] };
 
 /* ---------- page ---------- */
 export default function Email() {
@@ -62,18 +82,21 @@ export default function Email() {
   const [composeError, setComposeError] = useState("");
   const [showSug, setShowSug] = useState(false);
   const [sending, setSending] = useState(false);
+  const fileInputRef = useRef(null);
 
   /* load this mailbox */
   const loadEmails = useCallback(async () => {
     setLoading(true);
     setError("");
-    const { data, error } = await supabase
-      .from("emails")
-      .select("*")
-      .eq("owner_email", MY_EMAIL)
-      .order("created_at", { ascending: false });
-    if (error) setError(error.message);
-    else setEmails(data || []);
+    try {
+      const data = await api.getAll(
+        "emails",
+        `?owner_email=${encodeURIComponent(MY_EMAIL)}&_sort=created_at&_order=desc`
+      );
+      setEmails(data || []);
+    } catch (err) {
+      setError(`${err.message} (is "npm run db" running?)`);
+    }
     setLoading(false);
   }, []);
 
@@ -84,16 +107,16 @@ export default function Email() {
     (async () => {
       const all = [];
       for (const s of CONTACT_SOURCES) {
-        const { data, error } = await supabase.from(s.table).select(`${s.nameCol}, ${s.emailCol}`);
-        if (error) {
-          console.warn(`Contacts: could not read "${s.table}":`, error.message);
-          continue;
+        try {
+          const data = await api.getAll(s.table);
+          (data || []).forEach((r) => {
+            if (r[s.emailCol]) {
+              all.push({ name: r[s.nameCol] || r[s.emailCol], email: r[s.emailCol], label: s.label });
+            }
+          });
+        } catch (err) {
+          console.warn(`Contacts: could not read "${s.table}":`, err.message);
         }
-        (data || []).forEach((r) => {
-          if (r[s.emailCol]) {
-            all.push({ name: r[s.nameCol] || r[s.emailCol], email: r[s.emailCol], label: s.label });
-          }
-        });
       }
       setContacts(all);
     })();
@@ -107,7 +130,11 @@ export default function Email() {
     return emails.filter(
       (e) =>
         e.folder === folder &&
-        (!q || [e.subject, e.body, e.from_email, e.to_email].join(" ").toLowerCase().includes(q))
+        (!q ||
+          [e.subject, e.body, e.from_email, e.to_email, ...(e.attachments || []).map((a) => a.name)]
+            .join(" ")
+            .toLowerCase()
+            .includes(q))
     );
   }, [emails, folder, search]);
 
@@ -122,32 +149,41 @@ export default function Email() {
     setSelectedId(e.id);
     if (e.folder === "inbox" && !e.is_read) {
       patch(e.id, { is_read: true });
-      await supabase.from("emails").update({ is_read: true }).eq("id", e.id);
+      try {
+        await api.update("emails", e.id, { is_read: true });
+      } catch (err) {
+        setError(err.message);
+      }
     }
   }
 
   /* delete: Inbox/Sent go to Trash, Trash deletes for good */
   async function deleteEmail(e) {
-    if (e.folder === "trash") {
-      if (!window.confirm("Delete this email permanently? This cannot be undone.")) return;
-      const { error } = await supabase.from("emails").delete().eq("id", e.id);
-      if (error) return setError(error.message);
-      setEmails((list) => list.filter((x) => x.id !== e.id));
-    } else {
-      const changes = { folder: "trash", prev_folder: e.folder };
-      const { error } = await supabase.from("emails").update(changes).eq("id", e.id);
-      if (error) return setError(error.message);
-      patch(e.id, changes);
+    try {
+      if (e.folder === "trash") {
+        if (!window.confirm("Delete this email permanently? This cannot be undone.")) return;
+        await api.remove("emails", e.id);
+        setEmails((list) => list.filter((x) => x.id !== e.id));
+      } else {
+        const changes = { folder: "trash", prev_folder: e.folder };
+        await api.update("emails", e.id, changes);
+        patch(e.id, changes);
+      }
+      setSelectedId(null);
+    } catch (err) {
+      setError(err.message);
     }
-    setSelectedId(null);
   }
 
   async function restoreEmail(e) {
     const changes = { folder: e.prev_folder || "inbox", prev_folder: null };
-    const { error } = await supabase.from("emails").update(changes).eq("id", e.id);
-    if (error) return setError(error.message);
-    patch(e.id, changes);
-    setSelectedId(null);
+    try {
+      await api.update("emails", e.id, changes);
+      patch(e.id, changes);
+      setSelectedId(null);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   /* compose / reply / forward */
@@ -169,6 +205,7 @@ export default function Email() {
         `\n\n---------- Forwarded message ----------\n` +
         `From: ${e.from_email}\nTo: ${e.to_email}\nDate: ${formatWhen(e.created_at, true)}\n` +
         `Subject: ${e.subject || ""}\n\n${e.body || ""}`,
+      attachments: e.attachments || [],
     });
 
   function addRecipient(raw) {
@@ -186,6 +223,41 @@ export default function Email() {
     );
   }
 
+  /* attach files (e.g. a doctor's prescription) */
+  async function handleFiles(event) {
+    const picked = Array.from(event.target.files || []);
+    event.target.value = ""; // allow picking the same file again later
+    if (picked.length === 0) return;
+
+    setComposeError("");
+    const current = compose.attachments || [];
+    const added = [];
+
+    for (const file of picked) {
+      if (current.length + added.length >= MAX_FILES) {
+        setComposeError(`You can attach up to ${MAX_FILES} files.`);
+        break;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        setComposeError(`"${file.name}" is larger than ${formatSize(MAX_FILE_BYTES)}.`);
+        continue;
+      }
+      try {
+        const data = await readAsDataUrl(file);
+        added.push({ name: file.name, type: file.type, size: file.size, data });
+      } catch (err) {
+        setComposeError(err.message);
+      }
+    }
+
+    if (added.length) {
+      setCompose((c) => ({ ...c, attachments: [...(c.attachments || []), ...added] }));
+    }
+  }
+
+  const removeAttachment = (index) =>
+    setCompose((c) => ({ ...c, attachments: c.attachments.filter((_, i) => i !== index) }));
+
   async function sendEmail() {
     let to = compose.to;
     const pending = compose.toInput.trim();
@@ -196,16 +268,27 @@ export default function Email() {
     if (to.length === 0) return setComposeError("Add at least one recipient.");
 
     const subject = compose.subject.trim() || "(no subject)";
-    const base = { from_email: MY_EMAIL, to_email: to.join(", "), subject, body: compose.body };
+    const base = {
+      from_email: MY_EMAIL,
+      to_email: to.join(", "),
+      subject,
+      body: compose.body,
+      attachments: compose.attachments || [],
+    };
+    const now = new Date().toISOString();
     const rows = [
-      { ...base, owner_email: MY_EMAIL, folder: "sent", is_read: true },          // copy for me
-      ...to.map((addr) => ({ ...base, owner_email: addr, folder: "inbox", is_read: false })), // one inbox copy per recipient
+      { ...base, owner_email: MY_EMAIL, folder: "sent", is_read: true, created_at: now }, // copy for me
+      ...to.map((addr) => ({ ...base, owner_email: addr, folder: "inbox", is_read: false, created_at: now })), // one inbox copy per recipient
     ];
 
     setSending(true);
-    const { error } = await supabase.from("emails").insert(rows);
+    try {
+      await Promise.all(rows.map((r) => api.create("emails", r)));
+    } catch (err) {
+      setSending(false);
+      return setComposeError(err.message);
+    }
     setSending(false);
-    if (error) return setComposeError(error.message);
 
     setCompose(null);
     setFolder("sent");
@@ -273,6 +356,7 @@ export default function Email() {
           {shown.map((e) => {
             const who = folder === "sent" ? `To: ${e.to_email.split(", ").map(nameOf).join(", ")}` : nameOf(e.from_email);
             const isUnread = folder === "inbox" && !e.is_read;
+            const hasFiles = (e.attachments || []).length > 0;
             return (
               <button key={e.id} onClick={() => openEmail(e)}
                       className={`w-full text-left px-4 py-3 border-b border-slate-100 ${
@@ -280,7 +364,10 @@ export default function Email() {
                       }`}>
                 <div className="flex items-center justify-between gap-2">
                   <span className={`truncate text-sm ${isUnread ? "font-semibold text-slate-800" : "text-slate-600"}`}>{who}</span>
-                  <span className="shrink-0 text-[11px] text-slate-400">{formatWhen(e.created_at)}</span>
+                  <span className="shrink-0 flex items-center gap-1.5 text-[11px] text-slate-400">
+                    {hasFiles && <Icon d={icons.clip} className="w-3 h-3" />}
+                    {formatWhen(e.created_at)}
+                  </span>
                 </div>
                 <p className={`truncate text-sm ${isUnread ? "font-medium text-slate-700" : "text-slate-500"}`}>{e.subject}</p>
                 <p className="truncate text-xs text-slate-400">{e.body}</p>
@@ -329,6 +416,34 @@ export default function Email() {
                 </div>
               </div>
               <p className="mt-6 text-sm text-slate-700 whitespace-pre-wrap break-words">{selected.body}</p>
+
+              {/* attachments */}
+              {(selected.attachments || []).length > 0 && (
+                <div className="mt-6 pt-4 border-t border-slate-200">
+                  <p className="text-xs text-slate-500 mb-2">
+                    {selected.attachments.length} attachment{selected.attachments.length > 1 ? "s" : ""}
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    {selected.attachments.map((a, i) => (
+                      <div key={`${a.name}-${i}`} className="w-52 bg-white border border-slate-200 rounded-lg overflow-hidden">
+                        {a.type?.startsWith("image/") && (
+                          <img src={a.data} alt={a.name} className="w-full h-28 object-cover bg-slate-100" />
+                        )}
+                        <div className="p-2.5 flex items-center gap-2">
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-xs font-medium text-slate-700" title={a.name}>{a.name}</span>
+                            <span className="block text-[11px] text-slate-400">{formatSize(a.size)}</span>
+                          </span>
+                          <a href={a.data} download={a.name} aria-label={`Download ${a.name}`}
+                             className="shrink-0 p-1.5 rounded border border-slate-300 text-slate-600 hover:bg-slate-50">
+                            <Icon d={icons.download} />
+                          </a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </>
         ) : (
@@ -396,8 +511,39 @@ export default function Email() {
                      placeholder="Subject"
                      className="w-full border border-slate-300 rounded px-3 py-2 text-sm outline-none focus:border-blue-400" />
               <textarea value={compose.body} onChange={(e) => setCompose((c) => ({ ...c, body: e.target.value }))}
-                        placeholder="Write your message…" rows={10}
+                        placeholder="Write your message…" rows={8}
                         className="w-full border border-slate-300 rounded px-3 py-2 text-sm outline-none focus:border-blue-400 resize-none" />
+
+              {/* attachments */}
+              <div>
+                <input ref={fileInputRef} type="file" multiple accept={ACCEPTED}
+                       onChange={handleFiles} className="hidden" />
+                <button type="button" onClick={() => fileInputRef.current?.click()}
+                        className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded border border-slate-300 hover:bg-slate-50">
+                  <Icon d={icons.clip} /> Attach file
+                </button>
+                <p className="mt-1 text-[11px] text-slate-400">
+                  Prescriptions, reports or images (PDF, JPG, PNG, Word). Up to {MAX_FILES} files, {formatSize(MAX_FILE_BYTES)} each.
+                </p>
+
+                {(compose.attachments || []).length > 0 && (
+                  <ul className="mt-2 space-y-1.5">
+                    {compose.attachments.map((a, i) => (
+                      <li key={`${a.name}-${i}`}
+                          className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded px-3 py-1.5 text-sm">
+                        <Icon d={icons.clip} className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                        <span className="min-w-0 flex-1 truncate" title={a.name}>{a.name}</span>
+                        <span className="shrink-0 text-xs text-slate-400">{formatSize(a.size)}</span>
+                        <button type="button" aria-label={`Remove ${a.name}`} onClick={() => removeAttachment(i)}
+                                className="shrink-0 text-slate-400 hover:text-rose-500">
+                          <Icon d={icons.close} className="w-3.5 h-3.5" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
               {composeError && <p className="text-xs text-red-600 break-words">{composeError}</p>}
             </div>
 

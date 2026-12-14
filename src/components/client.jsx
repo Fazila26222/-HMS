@@ -1,6 +1,20 @@
-import { createClient } from "@supabase/supabase-js";
+const API = "http://localhost:3001";
 
-export const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY
-);
+const request = async (path, options = {}) => {
+  const res = await fetch(`${API}${path}`, {
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  });
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return res.json();
+};
+
+export const api = {
+  getAll: (table, query = "") => request(`/${table}${query}`),
+  getOne: (table, id) => request(`/${table}/${id}`),
+  create: (table, data) =>
+    request(`/${table}`, { method: "POST", body: JSON.stringify(data) }),
+  update: (table, id, data) =>
+    request(`/${table}/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
+  remove: (table, id) => request(`/${table}/${id}`, { method: "DELETE" }),
+};
