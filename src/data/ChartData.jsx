@@ -1,4 +1,3 @@
-{/*year income data */}
 const yearIncomeData = [
     {
         month:"Jan",
