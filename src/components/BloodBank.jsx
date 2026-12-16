@@ -7,7 +7,7 @@ export default function SecondCard({data}) {
     <div className=' bg-white hover:bg-gray-100 cursor-pointer shadow-sm rounded-lg p-5 border border-gray-200'>
       <div className="text-gray-500 text-sm whitespace-nowrap">
        <h3> <FontAwesomeIcon icon={faDroplet} className="text-red-600 p-1 rounded-lg bg-red-200"/>
-      <span className="ml-1">{title} <span><button className="text-green-600 ml-4">Inventory</button></span></span>  
+      <span className="ml-1">{title} <span><button className="text-blue-600 ml-4">Inventory</button></span></span>  
        </h3></div>
        <div className="grid grid-cols-4 gap-3 mt-5">
           {groups.map((group) =>(

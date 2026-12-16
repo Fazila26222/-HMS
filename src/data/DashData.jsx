@@ -1,3 +1,4 @@
+import { faBed, faCapsules, faDroplet, faFileInvoice, faFlask, faMoneyBill, faStethoscope, faXRay } from "@fortawesome/free-solid-svg-icons";
 
 {
   /* dashbord card */
@@ -8,7 +9,7 @@ const cards = [
     titel: "TOTAL REVENUE - MTD",
     number: "$ 40,014",
     description:"0% vs last month",
-    chartColor: "#16a34a",
+    chartColor: "#93c5fd",
     chartData: [
       {value:10},
       {value:15},
@@ -22,7 +23,7 @@ const cards = [
    titel: "BED OCCUPANCY",
     number: "67%",
     description:"36 of 54 occupied",
-    chartColor: "#16a34a",
+    chartColor: "#93c5fd",
     chartData: [
       {value:10},
       {value:14},
@@ -36,7 +37,7 @@ const cards = [
     titel: "TODAY'S APPOINTMENTS",
     number: "1",
     description:"1 Confirmed - 0 Pending",
-    chartColor: "#16a34a",
+    chartColor: "#93c5fd",
     chartData: [
       {value:10},
       {value:11},
@@ -150,7 +151,7 @@ const recentActivityData = [
     time:"just now"
   },
   {
-    id:3,
+    id:6,
     user: "Zahra Ahmadi (Patinet)",
     action:"posted bill payment",
     detail:"#TXN-1250",
@@ -194,27 +195,83 @@ const recentActivityData = [
   },
   {
     id:6,
-    role:"Pathologist",
+    role:"Laboratory",
     total:1,
     present:1
   },
+ 
   {
     id:7,
-    role:"Radiologist",
+    role:"User",
     total:1,
     present:1
   },
   {
     id:8,
-    role:"Super Admin",
-    total:1,
-    present:1
-  },
-  {
-    id:9,
     role:"Receptionist",
     total:1,
     present:1
   },
  ]
-export { cards,secondCard, recentActivityData, SAData };
+  {/* income module data */}
+
+  const IncomeModuleData = [
+    {
+      id:1,
+      name:"IPD",
+      icon: faBed,
+      amount:"$6,500",
+      percentage:"16,2%",
+      total: "$8,200"
+    },
+    {
+      id:2,
+      name:"OPD",
+      icon: faStethoscope,
+      amount:"$9,323",
+      percentage:"23,3%",
+      total: "$12,318"
+    },
+    {
+      id:3,
+      name:"Pharmacy",
+      icon: faCapsules,
+      amount:"$5,200",
+      percentage:"13%",
+      total: "$6,000"
+    },
+    
+    {
+      id:4,
+      name:"Laborator",
+      icon: faFlask,
+      amount:"$3,500",
+      percentage:"8,7%",
+      total: "$4,000"
+    },
+    {
+      id:5,
+      name:"Genral",
+      icon: faMoneyBill,
+      amount:"$2,500",
+      percentage:"6,2%",
+      total: "$3,000"
+    },
+    {
+      id:6,
+      name:"Blood Bank",
+      icon: faDroplet,
+      amount:"$3,000",
+      percentage:"7,5%",
+      total: "$3,500"
+    },
+    {
+      id:7,
+      name:"Invoce",
+      icon: faFileInvoice,
+      amount:"$5,991",
+      percentage:"15%",
+      total: "$6,500"
+    },
+  ]
+export { cards,secondCard, recentActivityData, SAData, IncomeModuleData };

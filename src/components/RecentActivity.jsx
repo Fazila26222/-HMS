@@ -6,31 +6,31 @@ export default function RecentActivity() {
         <h2 className="text-lg font-bold">Recent Activity</h2>
       </div>
       {/* table */}
-      <div>
-        <table className="w-full text-sm">
+      <div className="w-full overflow-x-auto ">
+        <table className="w-full text-sm min-w-[750px]">
           <thead className="bg-gray-100">
             <tr>
-              <th>User</th>
-              <th>Action</th>
-              <th>Detail</th>
-              <th>Module</th>
-              <th>Amount</th>
-              <th>Time</th>
+              <th className="px-3 py-3 whitespace-nowrap">User</th>
+              <th className="px-3 py-3 whitespace-nowrap">Action</th>
+              <th className="px-3 py-3 whitespace-nowrap">Detail</th>
+              <th className="px-3 py-3 whitespace-nowrap">Module</th>
+              <th className="px-3 py-3 whitespace-nowrap">Amount</th>
+              <th className="px-3 py-3 whitespace-nowrap">Time</th>
             </tr>
           </thead>
           <tbody>
             {recentActivityData.map((item) => (
-              <tr key={item.id} className=" hover:bg-gray-100 cursor-pointer">
-                <td className="px-3 py-3">{item.user}</td>
-                <td className="px-3 py-3">{item.action}</td>
-                <td className="px-3 py-3">{item.detail}</td>
-                <td className="px-3 py-3">
+              <tr key={item.id} className=" hover:bg-gray-100 cursor-pointer text-center">
+                <td className="px-3 py-3 whitespace-nowrap">{item.user}</td>
+                <td className="px-3 py-3 whitespace-nowrap">{item.action}</td>
+                <td className="px-3 py-3 whitespace-nowrap">{item.detail}</td>
+                <td className="px-3 py-3 whitespace-nowrap">
                   <span className="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">
                     {item.module}
                   </span>
                 </td>
-                <td className="px-3 py-3">{item.amount}</td>
-                <td className="px-3 py-3">{item.time}</td>
+                <td className="px-3 py-3 whitespace-nowrap">{item.amount}</td>
+                <td className="px-3 py-3 whitespace-nowrap">{item.time}</td>
               </tr>
             ))}
           </tbody>

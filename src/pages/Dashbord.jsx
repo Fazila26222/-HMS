@@ -10,6 +10,7 @@ import YearIncomeChart from "../components/YearIncomeChart";
 import MonthIncomeChart from "../components/MonthIncomeChart";
 import RecentActivity from "../components/RecentActivity";
 import StaffAttendance from "../components/StaffAttendance";
+import IncomeByModule from "../components/IncomeByModule";
 export default function Dashbord() {
   return (
     <div>
@@ -40,6 +41,7 @@ export default function Dashbord() {
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
         <StaffAttendance />
+        < IncomeByModule />
       </div>
     </div>
   );

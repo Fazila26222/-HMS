@@ -1,7 +1,6 @@
 import react, { useState } from "react";
 import React from "react";
 import { NavLink } from "react-router";
-import profile from "../assets/profile.jpg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faGauge,
@@ -40,80 +39,81 @@ export default function Sidebar({ open }) {
   };
   return (
     <aside
-      className={`${open ? "w-64 p-4" : "w-12 p-3"} shrink-0 h-full 
+      className={`${open ? "w-64 p-4" : "w-12 px-2 py-4"} shrink-0 h-full 
     overflow-y-auto overflow-x-hidden bg-white shadow-md rounded-lg 
-    flex flex-col
+    flex flex-col border border-gray-200
     `}
     >
-      <h3 className="text-2xl font-bold ml-6 p-3 text-center">Main</h3>
-      <div className="flex gap-3 flex-col text-gray-500 ">
+      <div className="flex gap-4 flex-col text-gray-500 ">
         <NavLink
           to="/"
-          end
-          className="hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1 
+          end title={!open ? "Dashboard" : ""}
+          className="hover:text-blue-400 hover:bg-gray-100 rounded-lg p-2 
           cursor-pointer gap-4 flex items-center whitespace-nowrap"
-          >
-            <FontAwesomeIcon icon={faGauge} />
-            Dashboard
-          </NavLink>
-          {/*Hospital Menagement */}
-          <ul className="space-y-2">
-            <li>
-              <div
-                onClick={() => togleMenu("hospital")}
-                className="flex items-center justify-between whitespace-nowrap hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
+        >
+          <FontAwesomeIcon icon={faGauge} />
+          {open && <span>Dashboard</span>}
+        </NavLink>
+        {/*Hospital Menagement */}
+        <ul className="space-y-6">
+          <li>
+            <div title={!open ? "Hospital Management" : ""}
+              onClick={() => togleMenu("hospital")}
+              className="flex items-center justify-between whitespace-nowrap hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-4 whitespace-nowrap">
                 <FontAwesomeIcon icon={faHospital} />
-                Hospital Menagement
+                {open && <span> Hospital Menagement </span>}
               </div>
-              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
+              {open && (
+                <FontAwesomeIcon icon={faChevronDown} className="text-sm" />
+              )}
             </div>
             {openMenu === "hospital" && (
-              <ul className="mt-2 space-y-1">
+              <ul className="space-y-3">
                 <li>
                   <NavLink
-                    to="/doctors"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/doctors" title={!open ? "Doctor" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserDoctor} />
-                    Doctors
+                    {open && <span>Doctors</span>}
                   </NavLink>
                   <NavLink
-                    to="/patients"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/patients" title={!open ? "patient" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUsers} />
-                    Patients
+                    {open && <span>Patients</span>}
                   </NavLink>
                   <NavLink
-                    to="/appointments"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/appointments" title={!open ? "appointment" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faCalendarCheck} />
-                    Appointments
+                    {open && <span>Appointments</span>}
                   </NavLink>
                   <NavLink
-                    to="/departments"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/departments" title={!open ? "department" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faBuilding} />
-                    Departments
+                    {open && <span>Departments</span>}
                   </NavLink>
                   <NavLink
-                    to="/doctorschedule"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/doctorschedule" title={!open ? "doctor schedule" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faCalendarDays} />
-                    DoctorSchedule
+                    {open && <span>DoctorSchedule</span>}
                   </NavLink>
                   <NavLink
-                    to="/nurses"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/nurses" title={!open ? "nurses" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserNurse} />
-                    Nurses
+                    {open && <span>Nurses</span>}
                   </NavLink>
                 </li>
               </ul>
@@ -122,47 +122,49 @@ export default function Sidebar({ open }) {
           {/* Medical Services */}
 
           <li>
-            <div
+            <div title={!open ? "Medical Services" : ""}
               onClick={() => togleMenu("medical")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-4 whitespace-nowrap">
                 <FontAwesomeIcon icon={faFlask} />
-                Medical Services
+                {open && <span>Medical Services</span>}
               </div>
-              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
+              {open && (
+                <FontAwesomeIcon icon={faChevronDown} className="text-sm" />
+              )}
             </div>
             {openMenu === "medical" && (
-              <ul className="mt-2 space-y-1">
+              <ul className="space-y-3">
                 <li>
                   <NavLink
-                    to="/medicalrecords"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/medicalrecords" title={!open ? "medical record" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faFileMedical} />
-                    MedicalRecords
+                    {open && <span>MedicalRecords</span>}
                   </NavLink>
                   <NavLink
-                    to="/pharmacy"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/pharmacy" title={!open ? "pharmacy" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faCapsules} />
-                    Pharmacy
+                    {open && <span>Pharmacy</span>}
                   </NavLink>
                   <NavLink
-                    to="/laboratory"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/laboratory" title={!open ? "laboratory" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faFlask} />
-                    Laboratory
+                    {open && <span>Laboratory</span>}
                   </NavLink>
                   <NavLink
-                    to="/laboratory"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/blood bank" title={!open ? "blood bank" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faDroplet} />
-                    Blood Bank
+                    {open && <span>Blood Bank</span>}
                   </NavLink>
                 </li>
               </ul>
@@ -172,33 +174,35 @@ export default function Sidebar({ open }) {
           {/* Hospital Resources */}
 
           <li>
-            <div
+            <div title={!open ? "Hospital Resources" : ""}
               onClick={() => togleMenu("hospitalResourcs")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-4 whitespace-nowrap">
                 <FontAwesomeIcon icon={faHospital} />
-                Hospital Resources
+                {open && <span>Hospital Resources</span>}
               </div>
-              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
+              {open && (
+                <FontAwesomeIcon icon={faChevronDown} className="text-sm" />
+              )}
             </div>
             {openMenu === "hospitalResourcs" && (
-              <ul className="mt-2 space-y-1 ">
+              <ul className="space-y-3 ">
                 <li>
                   <NavLink
-                    to="/bedmanagement"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-2 whitespace-nowrap"
+                    to="/bedmanagement" title={!open ? "bed management" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-2 whitespace-nowrap"
                   >
                     <FontAwesomeIcon icon={faBed} />
-                    BedManagement
+                    {open && <span>BedManagement</span>}
                   </NavLink>
                   <NavLink
-                    to="/wards"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-2 whitespace-nowrap"
+                    to="/wards" title={!open ? "wards" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-2 whitespace-nowrap"
                   >
                     <FontAwesomeIcon icon={faHospital} />
-                    Wards
+                    {open && <span>Wards</span>}
                   </NavLink>
                 </li>
               </ul>
@@ -208,54 +212,56 @@ export default function Sidebar({ open }) {
           {/* Human Resources */}
 
           <li>
-            <div
+            <div title={!open ? "Human Resources" : ""}
               onClick={() => togleMenu("humanresources")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faUsers} />
-                Human Resources
+                {open && <span> Human Resources</span>}
               </div>
-              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
+              {open && (
+                <FontAwesomeIcon icon={faChevronDown} className="text-sm" />
+              )}
             </div>
             {openMenu === "humanresources" && (
-              <ul className="mt-2 space-y-1">
+              <ul className="space-y-3">
                 <li>
                   <NavLink
-                    to="/users"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/users" title={!open ? "user" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUsers} />
-                    Users
+                    {open && <span>Users</span>}
                   </NavLink>
                   <NavLink
-                    to="/admin"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/admin" title={!open ? "admin" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserShield} />
-                    Admin
+                    {open && <span>Admin</span>}
                   </NavLink>
                   <NavLink
-                    to="/doctors"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/doctors" title={!open ? "doctor" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserDoctor} />
-                    Doctors
+                    {open && <span>Doctors</span>}
                   </NavLink>
                   <NavLink
-                    to="/nurses"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/nurses" title={!open ? "nurse" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserNurse} />
-                    Nurses
+                    {open && <span> Nurses</span>}
                   </NavLink>
                   <NavLink
-                    to="/receptionists"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/receptionists" title={!open ? "receptionist" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faHeadset} />
-                    Receptionists
+                    {open && <span>Receptionists</span>}
                   </NavLink>
                 </li>
               </ul>
@@ -265,83 +271,87 @@ export default function Sidebar({ open }) {
           {/*Communication */}
 
           <li>
-            <div
+            <div title={!open ? "Communication" : ""}
               onClick={() => togleMenu("Communication")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faCommentAlt} />
-                Communication
+                {open && <span>Communication</span>}
               </div>
-              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
+              {open && (
+                <FontAwesomeIcon icon={faChevronDown} className="text-sm" />
+              )}
             </div>
             {openMenu === "Communication" && (
-              <ul className="mt-2 space-y-1">
+              <ul className="space-y-3">
                 <li>
                   <NavLink
-                    to="/chat"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/chat" title={!open ? "chat" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faComment} />
-                    Chat
+                    {open && <span> Chat</span>}
                   </NavLink>
                   <NavLink
-                    to="/email"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/email" title={!open ? "email" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faEnvelope} />
-                    Email
+                    {open && <span> Email</span>}
                   </NavLink>
                   <NavLink
-                    to="/notifications"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/notifications" title={!open ? "notification" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faBell} />
-                    Notifications
+                    {open && <span> Notifications</span>}
                   </NavLink>
                 </li>
               </ul>
             )}
           </li>
 
-            {/*Finance */}
+          {/*Finance */}
 
           <li>
-            <div
+            <div title={!open ? "Finance" : ""}
               onClick={() => togleMenu("Finance")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faMoneyBill1Wave} />
-                Finance
+                {open && <span>Finance</span>}
               </div>
-              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
+              {open && (
+                <FontAwesomeIcon icon={faChevronDown} className="text-sm" />
+              )}
             </div>
             {openMenu === "Finance" && (
-              <ul className="mt-2 space-y-1">
+              <ul className=" space-y-3">
                 <li>
                   <NavLink
-                    to="/invoice"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/invoice" title={!open ? "invoice" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faFileInvoice} />
-                    Invoice
+                    {open && <span>Invoice</span>}
                   </NavLink>
                   <NavLink
-                    to="/billing"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/billing" title={!open ? "billing" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faReceipt} />
-                    Billing
+                    {open && <span> Billing</span>}
                   </NavLink>
                   <NavLink
-                    to="/payment"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/payment" title={!open ? "payment" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faCreditCard} />
-                    Payment
+                    {open && <span>Payment</span>}
                   </NavLink>
                 </li>
               </ul>
@@ -351,40 +361,35 @@ export default function Sidebar({ open }) {
           {/*Reports */}
 
           <li>
-            <div
+            <div title={!open ? "Reports" : ""}
               onClick={() => togleMenu("Report")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faFileLines} />
-                Reports
+                {open && <span>Reports</span>}
               </div>
-              <FontAwesomeIcon icon={faChevronDown} className="text-sm" />
+              {open && (
+                <FontAwesomeIcon icon={faChevronDown} className="text-sm" />
+              )}
             </div>
             {openMenu === "Report" && (
-              <ul className="mt-2 space-y-1">
+              <ul className="space-y-3">
                 <li>
                   <NavLink
-                    to="/reports"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faFileLines} />
-                    Reports
-                  </NavLink>
-                  <NavLink
-                    to="/account"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/account" title={!open ? "account" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserCircle} />
-                    Account
+                    {open && <span>Account</span>}
                   </NavLink>
                   <NavLink
-                    to="/settings"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
+                    to="/settings" title={!open ? "setting" : ""}
+                    className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faGear} />
-                    Settings
+                    {open && <span>Settings</span>}
                   </NavLink>
                 </li>
               </ul>
@@ -392,24 +397,6 @@ export default function Sidebar({ open }) {
           </li>
         </ul>
       </div>
-      <div className="mt-auto border-t p-3">
-        {/* User Profile */}
-        <div className="flex items-center rounded-lg shadow-gray-600 p-2 justify-between bg-gray-100 w-full min-w-0 gap-1 ml-2">
-          <div>
-            <img src={profile} alt="profile"
-            className="w-10 h-10 rounded-full object-cover shrink-0"
-            />
-          </div>
-          <div className="flex-1 min-w-0">
-            <h3 className="font-bold ml-2 whitespace-nowrap text-sm md:text-base">Sharara Naderi</h3>
-            <h4 className="text-gray-400 ml-2 text-sm">Admin</h4>
-          </div>
-          <div>
-            <FontAwesomeIcon icon={faChevronDown}
-            className="text-gray-400 text-sm cursor-pointer shrink-0"/>
-          </div>
-        </div>
-        </div>
     </aside>
   );
 }

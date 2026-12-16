@@ -11,13 +11,13 @@ export default function StaffAttendance() {
         const percentage = (item.present / item.total) * 100;
         return(
             <div key={item.id}
-            className="grid grid-cols-5 items-center gap-3 px-3 py-3"
+            className="grid grid-cols-5 items-center gap-3 px-4 py-2"
             >
                 <div className="text-sm">{item.role}</div>
                 <div className="text-center">{item.total}</div>
-                <div><span className="bg-green-100 text-green-600 rounded-full w-10 h-10 items-center flex justify-center">{item.present}</span></div>
+                <div><span className="bg-blue-100 text-blue-600 rounded-full w-10 h-10 items-center flex justify-center">{item.present}</span></div>
                 <div className="bg-gray-200 h-2 rounded-full overflow-hidden">
-                    <div className="bg-emerald-600 h-full rounded-full"
+                    <div className="bg-blue-600 h-full rounded-full"
                     style={{width:`${percentage}%`}}></div>
                 </div>
                 <div className="text-sm">{percentage}%</div>

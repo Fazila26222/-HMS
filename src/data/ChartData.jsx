@@ -80,13 +80,8 @@ const monthIncomeData = [
         value:13205,
         color:"#196a9a"
     },
-    {
-        name:"Pathology",
-        value:2801,
-        color:"#f2a51a"
-    },
    {
-        name:"Radiology",
+        name:"Labortory",
         value:2801,
         color:"#8254b8"
     },
