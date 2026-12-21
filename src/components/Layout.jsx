@@ -1,8 +1,8 @@
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
 import { useState, useEffect } from "react";
-import Dashbord from "../pages/Dashbord.jsx";
 import Calendar from "./calendar/Calendar.jsx";
+import { Outlet } from "react-router";
 export default function Layout() {
   //open in phonesize,laptop, and tablet size, close in phone sizes
   const [open, setOpen] = useState(window.innerWidth >= 768);
@@ -23,7 +23,7 @@ export default function Layout() {
           <Sidebar open={open} setOpen={setOpen} />
 
           <main className="flex-1 min-w-0 overflow-y-auto bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-2 sm:p-4 md:p-6">
-            <Dashbord />
+            <Outlet />
           </main>
         </div>
       </div>

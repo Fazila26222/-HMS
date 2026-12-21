@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import CalenderDtat from "../../JSON/Calender.json";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
 import timeGridPlugin from "@fullcalendar/react/timegrid";
@@ -14,21 +14,6 @@ import EventModal from "./EventModal";
 import TodoList from "./TodoList";
 
 export default function Calendar({ onClose }) {
-  const [events, setEvents] = useState([
-    {
-      id: "1",
-      title: "Doctor Appointment",
-      start: "2026-12-15",
-      backgroundColor: "#eff6ff",
-    },
-    {
-      id: "2",
-      title: "Free Dental Treatment",
-      start: "2026-12-07",
-      end: "2026-12-10",
-      backgroundColor: "#eff6ff",
-    },
-  ]);
 
   const [showModal, setShowModal] = useState(false);
   const [selectedDate, setSelectedDate] = useState("");
@@ -74,7 +59,7 @@ export default function Calendar({ onClose }) {
               center: "title",
               right: "dayGridMonth,timeGridWeek,timeGridDay",
             }}
-            events={events}
+            events={CalenderDtat.events}
             dateClick={handleDateClick}
             height="650px"
             dayMaxEvents={2}

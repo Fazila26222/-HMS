@@ -1,6 +1,6 @@
-import { IncomeModuleData } from "../data/DashData";
+import { IncomeModuleData } from "../JSON/Dashbord.json";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-export default function IncomeByModule() {
+export default function IncomeByModule({data}) {
     console.log(IncomeModuleData);
   return (
     <div className="bg-white rounded-lg shadow-lg border border-gray-200">

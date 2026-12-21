@@ -1,6 +1,6 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
-import { monthIncomeData } from "../data/ChartData";
-export default function MonthIncomeChart() {
+import { monthIncomeData } from "../JSON/Dashbord.json";
+export default function MonthIncomeChart({data}) {
   const totalIncome = monthIncomeData.reduce(
     (total, item) => total + item.value,
     0,

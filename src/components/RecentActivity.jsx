@@ -1,5 +1,5 @@
-import { recentActivityData } from "../data/DashData";
-export default function RecentActivity() {
+import { recentActivityData } from "../JSON/Dashbord.json";
+export default function RecentActivity({data}) {
   return (
     <div className=" bg-white mt-5 shadow-sm rounded-lg border border-gray-200 ">
       <div className="p-4">

@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCalendar, faCapsules, faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
+import { faCapsules, faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
 
 export default function SecondCard({data}) {
   const {title, belowReorder, critical, expiring, days} = data;

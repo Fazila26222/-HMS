@@ -1,5 +1,5 @@
 import { ResponsiveContainer, AreaChart , Area } from "recharts";
-export default function StatCard({titel, number , description, chartColor, chartData}) {
+export default function StatCard({titel, number , description, chartColor, chartData, data}) {
   return (
     <div className=' bg-white hover:bg-gray-100 cursor-pointer shadow-sm rounded-lg p-5 border border-gray-200'>
        <div>

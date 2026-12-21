@@ -1,0 +1,26 @@
+{
+    "events":
+    [
+        {
+      "id": 1,
+      "title": "Doctor Appointment",
+      "start": "2026-12-15",
+      "end":"2026-12-17",
+      "backgroundColor": "#eff6ff"
+    },
+    {
+      "id": 2,
+      "title": "Free Dental Treatment",
+      "start": "2026-12-07",
+      "end": "2026-12-10",
+      "backgroundColor": "#eff6ff"
+    },
+    {
+      "id": 3,
+      "title": "Patient Ckeckup",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "backgroundColor": "#eab308"
+    }
+    ]
+}

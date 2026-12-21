@@ -1,6 +1,6 @@
-import { yearIncomeData } from "../data/ChartData";
+import { yearIncomeData } from "../JSON/Dashbord.json";
 import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line,Legend } from "recharts";
-export default function YearIncomeChart() {
+export default function YearIncomeChart({data}) {
   return (
     <div className="bg-white shadow-sm rounded-lg p-5 border border-gray-200 w-full overflow-hidden hover:bg-gray-100 cursor-pointer">
       <h2 className="text-sm font-bold ml-4 mt-2 gap-4">

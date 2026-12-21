@@ -1,5 +1,5 @@
-import { SAData } from "../data/DashData"
-export default function StaffAttendance() {
+import { SAData } from "../JSON/Dashbord.json"
+export default function StaffAttendance({data}) {
   return (
     <div className=" bg-white shadow-sm rounded-lg border border-gray-200 hover:bg-gray-100">
        <div className="flex items-center justify-between  p-4">

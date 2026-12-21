@@ -1,7 +1,5 @@
-
+import Data from "../JSON/Dashbord.json"
 import StatCard from "../components/StatCard";
-import { cards } from "../data/DashData";
-import { secondCard } from "../data/DashData";
 import TodayAppoiment from "../components/TodayAppoiment";
 import BedOccup from "../components/BedOccup";
 import MedStock from "../components/MedStock"
@@ -15,7 +13,7 @@ export default function Dashbord() {
   return (
     <div>
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      {cards.map((card) => (
+      {Data.cards.map((card) => (
         <StatCard
           key={card.id}
           titel={card.titel}
@@ -27,21 +25,31 @@ export default function Dashbord() {
       ))}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
-        <TodayAppoiment data={secondCard[0]}/>
-        <BedOccup data={secondCard[1]}/>
-        <MedStock data ={secondCard[2]}/>
-        <BloodBank data={secondCard[3]}/>
+        <TodayAppoiment data={Data.secondCard[0]}/>
+        <BedOccup data={Data.secondCard[1]}/>
+        <MedStock data ={Data.secondCard[2]}/>
+        <BloodBank data={Data.secondCard[3]}/>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
-        <YearIncomeChart />
-        <MonthIncomeChart />
+        <YearIncomeChart 
+        data={Data.yearIncomeData}
+        />
+        <MonthIncomeChart 
+        data={Data.IncomeModuleData}
+        />
       </div>
       <div className="lg:col-span-2">
-        <RecentActivity />
+        <RecentActivity 
+        data = {Data.recentActivityData}
+        />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
-        <StaffAttendance />
-        < IncomeByModule />
+        <StaffAttendance 
+        data= {Data.SAData}
+        />
+        < IncomeByModule 
+        data= {Data.IncomeModuleData}
+        />
       </div>
     </div>
   );

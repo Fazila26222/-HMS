@@ -1,7 +1,8 @@
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 import Layout from "./components/Layout.jsx";
-import Dashbord from "./Pages/Dashbord.jsx";
+import Dashbord from "./pages/Dashbord.jsx";
+import Doctors from "./pages/Doctors/Doctors.jsx"
 import Chat from "./Pages/Chat";
 import Email from "./Pages/Email";
 
@@ -15,6 +16,8 @@ export default function App() {
           <Route path="/chat" element={<Chat />}
            />
           <Route path="/email" element={<Email />}
+           /> 
+           <Route path="/doctors" element={<Doctors />}
            /> 
         </Route>
       </Routes>
