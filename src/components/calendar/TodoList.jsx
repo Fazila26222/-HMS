@@ -1,25 +1,17 @@
 import { useState } from "react";
+import todoListData from "../../JSON/TodoList.json"
 export default function TodoList() {
-  const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      title: "New Pharmacy Medicine data collection",
-      date: "2026-12-15",
-      completed: false,
-    },
-    {
-      id: 2,
-      title: "Check Patient Reports",
-      date: "2026-12-16",
-      completed: true,
-    },
-    {
-      id: 3,
-      title: "Doctor Meeting",
-      date: "2026-12-18",
-      completed: true,
-    },
-  ]);
+  const [tasks, setTasks] = useState(todoListData);
+  {todoListData.map((task) => (
+    <div key={task.id}>
+      <input 
+      type="checkbox"
+      defaultChecked = {task.completed}
+      />
+      <span>{task.title}</span>
+      <p>{task.date}</p>
+    </div>
+  ))}
   const [newTask, setNewTask] = useState("");
   const addTask = () => {
     if (!newTask.trim()) return;

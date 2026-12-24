@@ -1,0 +1,28 @@
+[{
+    "id": 1,
+    "title":"New Appointment",
+    "message":"A new appointment has been booked",
+    "date":"30-Dec 2026",
+    "time":"2:00 Am",
+    "type":"appointment",
+    "read":false
+},
+{
+    "id": 2,
+    "title":"New Patient",
+    "message":"A new patient has been register",
+    "date":"24-Dec 2026",
+    "time":"10:00 Am",
+    "type":"patient",
+    "read":false
+},
+{
+    "id": 3,
+    "title":"Doctor Schedule",
+    "message":"Doctor Schedul has been updated",
+    "date":"14-Dec 2026",
+    "time":"1:00 Am",
+    "type":"Schedul",
+    "read":true
+}
+]
