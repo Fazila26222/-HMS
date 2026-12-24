@@ -12,6 +12,7 @@ import DoctorFilters from "./Components/DoctorFilters.jsx";
 import DoctorTable from "./Components/DoctorTable.jsx";
 import DoctorForm from "./Components/DoctorForm.jsx";
 import DoctorInfoCard from "./Components/DoctorInfoCard.jsx";
+import usePersistentState, { STORAGE_KEYS } from "../../hooks/usePersistentState.js";
 
 const DEPARTMENTS = [
   "Cardiology",
@@ -24,7 +25,7 @@ const DEPARTMENTS = [
   "Emergency",
 ];
 
-const initialDoctors = [
+export const initialDoctors = [
   {
     id: "DOC-001",
     fullName: "Dr. Fazela Ahmadi",
@@ -188,7 +189,7 @@ function StatCard({ icon, label, value }) {
 }
 
 export default function Doctors() {
-  const [doctors, setDoctors] = useState(initialDoctors);
+  const [doctors, setDoctors] = usePersistentState(STORAGE_KEYS.doctors, initialDoctors);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
