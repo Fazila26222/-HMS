@@ -7,7 +7,7 @@ import Chat from "./Pages/Chat";
 import Notifications from "./pages/Notifications.jsx";
 import Email from "./Pages/Email";
 import { NotificationProvider } from "./context/NotificationContext.jsx";
-
+import Reports from "./pages/Reports.jsx";
 export default function App() {
   return (
     
@@ -23,7 +23,9 @@ export default function App() {
           <Route path="/email" element={<Email />}
            /> 
            <Route path="/doctors" element={<Doctors />}
-           /> 
+           />
+           <Route path="/reports" element={<Reports />}
+           />  
         </Route>
       </Routes>
       </NotificationProvider>
