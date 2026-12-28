@@ -5,6 +5,7 @@ import Dashbord from "./pages/Dashbord.jsx";
 import Doctors from "./pages/Doctors/Doctors.jsx"
 import Chat from "./Pages/Chat";
 import Email from "./Pages/Email";
+import Patients from "./pages/Patients/Patients";
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
            /> 
            <Route path="/doctors" element={<Doctors />}
            /> 
+           <Route path="/patients" element={<Patients />} />
         </Route>
       </Routes>
     </BrowserRouter>
