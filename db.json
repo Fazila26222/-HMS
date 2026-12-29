@@ -1,19 +1,444 @@
 {
-  "posts": [
+  "patients": [
     {
-      "id": 1,
-      "title": "json-server",
-      "author": "typicode"
+      "id": "1",
+      "name": "Khalil Nader",
+      "age": 45,
+      "gender": "Male",
+      "bloodType": "B+",
+      "tests": [
+        {
+          "name": "Blood count",
+          "date": "2026-12-17",
+          "status": "Pending"
+        }
+      ],
+      "results": {
+        "Hemoglobin": {
+          "value": "13.8 g/dL",
+          "status": "Normal"
+        },
+        "Cholesterol": {
+          "value": "182 mg/dL",
+          "status": "Normal"
+        },
+        "Blood sugar": {
+          "value": "126 mg/dL",
+          "status": "High"
+        },
+        "Platelets": {
+          "value": "250k /µL",
+          "status": "Normal"
+        }
+      },
+      "testsPerMonth": [
+        12,
+        20,
+        17,
+        30,
+        26,
+        38
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Halim Poya",
+      "age": 38,
+      "gender": "Male",
+      "bloodType": "A+",
+      "tests": [
+        {
+          "name": "Lipid profile",
+          "date": "2026-12-10",
+          "status": "Done"
+        }
+      ],
+      "results": {
+        "Hemoglobin": {
+          "value": "14.2 g/dL",
+          "status": "Normal"
+        },
+        "Cholesterol": {
+          "value": "210 mg/dL",
+          "status": "High"
+        },
+        "Blood sugar": {
+          "value": "95 mg/dL",
+          "status": "Normal"
+        },
+        "Platelets": {
+          "value": "240k /µL",
+          "status": "Normal"
+        }
+      },
+      "testsPerMonth": [
+        8,
+        10,
+        12,
+        9,
+        15,
+        14
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Sara Ahmadi",
+      "age": 29,
+      "gender": "Female",
+      "bloodType": "O+",
+      "tests": [
+        {
+          "name": "Complete blood count",
+          "date": "2026-12-15",
+          "status": "Done"
+        }
+      ],
+      "results": {
+        "Hemoglobin": {
+          "value": "12.9 g/dL",
+          "status": "Normal"
+        },
+        "Cholesterol": {
+          "value": "170 mg/dL",
+          "status": "Normal"
+        },
+        "Blood sugar": {
+          "value": "88 mg/dL",
+          "status": "Normal"
+        },
+        "Platelets": {
+          "value": "310k /µL",
+          "status": "Normal"
+        }
+      },
+      "testsPerMonth": [
+        23,
+        8,
+        30,
+        19,
+        16,
+        37
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Ahmad Karimi",
+      "age": 52,
+      "gender": "Male",
+      "bloodType": "AB+",
+      "tests": [
+        {
+          "name": "HbA1c",
+          "date": "2026-12-16",
+          "status": "Pending"
+        }
+      ],
+      "results": {
+        "Hemoglobin": {
+          "value": "14.8 g/dL",
+          "status": "Normal"
+        },
+        "Cholesterol": {
+          "value": "245 mg/dL",
+          "status": "High"
+        },
+        "Blood sugar": {
+          "value": "182 mg/dL",
+          "status": "High"
+        },
+        "Platelets": {
+          "value": "225k /µL",
+          "status": "Normal"
+        }
+      },
+      "testsPerMonth": [
+        11,
+        31,
+        36,
+        22,
+        11,
+        16
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Fatima Rahimi",
+      "age": 34,
+      "gender": "Female",
+      "bloodType": "O-",
+      "tests": [
+        {
+          "name": "Iron panel",
+          "date": "2026-12-12",
+          "status": "Done"
+        }
+      ],
+      "results": {
+        "Hemoglobin": {
+          "value": "10.4 g/dL",
+          "status": "Low"
+        },
+        "Cholesterol": {
+          "value": "160 mg/dL",
+          "status": "Normal"
+        },
+        "Blood sugar": {
+          "value": "92 mg/dL",
+          "status": "Normal"
+        },
+        "Platelets": {
+          "value": "380k /µL",
+          "status": "High"
+        }
+      },
+      "testsPerMonth": [
+        14,
+        20,
+        16,
+        14,
+        20,
+        22
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Yusuf Naseri",
+      "age": 61,
+      "gender": "Male",
+      "bloodType": "A-",
+      "tests": [
+        {
+          "name": "Lipid profile",
+          "date": "2026-12-14",
+          "status": "Done"
+        }
+      ],
+      "results": {
+        "Hemoglobin": {
+          "value": "13.1 g/dL",
+          "status": "Normal"
+        },
+        "Cholesterol": {
+          "value": "260 mg/dL",
+          "status": "High"
+        },
+        "Blood sugar": {
+          "value": "140 mg/dL",
+          "status": "High"
+        },
+        "Platelets": {
+          "value": "205k /µL",
+          "status": "Normal"
+        }
+      },
+      "testsPerMonth": [
+        14,
+        8,
+        11,
+        24,
+        24,
+        14
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Maryam Sadiqi",
+      "age": 41,
+      "gender": "Female",
+      "bloodType": "B-",
+      "tests": [
+        {
+          "name": "Thyroid panel",
+          "date": "2026-12-17",
+          "status": "Pending"
+        }
+      ],
+      "results": {
+        "Hemoglobin": {
+          "value": "12.2 g/dL",
+          "status": "Normal"
+        },
+        "Cholesterol": {
+          "value": "190 mg/dL",
+          "status": "Normal"
+        },
+        "Blood sugar": {
+          "value": "99 mg/dL",
+          "status": "Normal"
+        },
+        "Platelets": {
+          "value": "265k /µL",
+          "status": "Normal"
+        }
+      },
+      "testsPerMonth": [
+        37,
+        30,
+        12,
+        16,
+        27,
+        32
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Marwa Grami",
+      "age": 25,
+      "gender": "Female",
+      "bloodType": "AB-",
+      "tests": [
+        {
+          "name": "Blood count",
+          "date": "2026-12-11",
+          "status": "Done"
+        }
+      ],
+      "results": {
+        "Hemoglobin": {
+          "value": "15 g/dL",
+          "status": "Normal"
+        },
+        "Cholesterol": {
+          "value": "150 mg/dL",
+          "status": "Normal"
+        },
+        "Blood sugar": {
+          "value": "85 mg/dL",
+          "status": "Normal"
+        },
+        "Platelets": {
+          "value": "290k /µL",
+          "status": "Normal"
+        }
+      },
+      "testsPerMonth": [
+        35,
+        16,
+        29,
+        24,
+        23,
+        29
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Shukriya Etemadi",
+      "age": 33,
+      "gender": "Female",
+      "bloodType": "O+",
+      "tests": [
+        {
+          "name": "Fasting glucose",
+          "date": "2026-12-09",
+          "status": "Done"
+        }
+      ],
+      "results": {
+        "Hemoglobin": {
+          "value": "11.8 g/dL",
+          "status": "Low"
+        },
+        "Cholesterol": {
+          "value": "205 mg/dL",
+          "status": "High"
+        },
+        "Blood sugar": {
+          "value": "168 mg/dL",
+          "status": "High"
+        },
+        "Platelets": {
+          "value": "170k /µL",
+          "status": "Low"
+        }
+      },
+      "testsPerMonth": [
+        32,
+        28,
+        11,
+        33,
+        11,
+        8
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Bahram Naderi",
+      "age": 7,
+      "gender": "Male",
+      "bloodType": "A+",
+      "tests": [
+        {
+          "name": "Liver function",
+          "date": "2026-12-13",
+          "status": "Pending"
+        }
+      ],
+      "results": {
+        "Hemoglobin": {
+          "value": "14 g/dL",
+          "status": "Normal"
+        },
+        "Cholesterol": {
+          "value": "188 mg/dL",
+          "status": "Normal"
+        },
+        "Blood sugar": {
+          "value": "104 mg/dL",
+          "status": "Normal"
+        },
+        "Platelets": {
+          "value": "255k /µL",
+          "status": "Normal"
+        }
+      },
+      "testsPerMonth": [
+        11,
+        25,
+        8,
+        17,
+        24,
+        14
+      ]
     }
   ],
-  "comments": [
+  "bbBags": [],
+  "bbComponents": [
     {
-      "id": 1,
-      "body": "some comment",
-      "postId": 1
+      "id": "0c8c90d7-7c3f-431a-9e85-5d1b7bc710b3",
+      "group": "B+",
+      "name": "Red Cells",
+      "bag": "9",
+      "volume": "7",
+      "unit": "g/dl",
+      "lot": "lot",
+      "institution": "newlife"
     }
   ],
-  "profile": {
-    "name": "typicode"
-  }
+  "bbIssues": [
+    {
+      "id": "9514839a-d12c-4624-bfd5-5869a3adb6ea",
+      "type": "Component",
+      "group": "B+",
+      "name": "Platelets",
+      "bag": "1",
+      "patient": "Halim Nader",
+      "date": "25/12/2026"
+    },
+    {
+      "id": "e54c4957-3328-4002-a1e6-e13e62469ee7",
+      "type": "Blood",
+      "group": "B+",
+      "name": "Blood",
+      "bag": "1",
+      "patient": "KhalilNaderpor",
+      "date": "26/12/2026"
+    }
+  ],
+  "bbDonors": [
+    {
+      "id": "30001e94-2b90-458e-be87-0b610526908a",
+      "name": "Sharara Naderi",
+      "phone": "+93 700 123 456"
+    }
+  ]
 }

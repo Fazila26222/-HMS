@@ -182,12 +182,11 @@ export default function Sidebar({ open }) {
                     {open && <span>Laboratory</span>}
                   </NavLink>
                   <NavLink
-                    to="/blood bank"
-                    title={!open ? "blood bank" : ""}
+                    to="/blood bank" title={!open ? "blood bank" : ""}
                     className="hover:text-blue-400 flex gap-4 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faDroplet} />
-                    {open && <span>Blood Bank</span>}
+                    {open && <span>BloodBank</span>}
                   </NavLink>
                 </li>
               </ul>
