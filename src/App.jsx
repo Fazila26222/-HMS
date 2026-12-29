@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import Layout from "./components/Layout.jsx";
 import Dashbord from "./pages/Dashbord.jsx";
 import Doctors from "./pages/Doctors/Doctors.jsx"
+import Patients from "./pages/Patients/Patients.jsx"
 import Chat from "./Pages/Chat";
 import Notifications from "./pages/Notifications.jsx";
 import Email from "./Pages/Email";
@@ -26,6 +27,8 @@ export default function App() {
            />
            <Route path="/reports" element={<Reports />}
            />  
+           <Route path="/patients" element={<Patients />}
+           /> 
         </Route>
       </Routes>
       </NotificationProvider>

@@ -21,7 +21,7 @@ export default function YearIncomeChart({data}) {
             <Tooltip />
              <Legend />
             <Line dataKey="income"
-            stroke="#299b72"
+            stroke="#2563eb"
             strokeWidth={2}
             dot={{r:3}}
             />

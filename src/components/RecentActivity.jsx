@@ -1,14 +1,14 @@
 import { recentActivityData } from "../JSON/Dashbord.json";
 export default function RecentActivity({data}) {
   return (
-    <div className=" bg-white mt-5 shadow-sm rounded-lg border border-gray-200 ">
-      <div className="p-4">
-        <h2 className="text-lg font-bold">Recent Activity</h2>
+    <div className=" bg-white mt-5 shadow-sm rounded-lg">
+      <div className="p-4 bg-blue-500 rounded-lg">
+        <h2 className="text-white font-bold">Recent Activity</h2>
       </div>
       {/* table */}
       <div className="w-full overflow-x-auto ">
         <table className="w-full text-sm min-w-[750px]">
-          <thead className="bg-gray-100">
+          <thead>
             <tr>
               <th className="px-3 py-3 whitespace-nowrap">User</th>
               <th className="px-3 py-3 whitespace-nowrap">Action</th>

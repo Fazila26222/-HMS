@@ -20,20 +20,20 @@ export default function Notifications() {
     <div className="w-full p-5 bg-gray-50 min-h-screen">
       <div className="bg-white rounded-lg shadow-sm border border-gray-200">
         {/* Header */}
-        <div className="flex justify-between items-center p-5 border-b">
+        <div className="flex justify-between items-center p-2 bg-blue-600 rounded-lg">
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-bold">
+            <h2 className="text-lg font-bold text-white">
               Notifications
             </h2>
-            <span className="bg-blue-100 text-blue-600 px-2 py-1 rounded-lg text-sm">
+            <span className="bg-white text-blue-600 px-2 py-1 rounded-lg text-sm">
               {notifications.length}
             </span>
           </div>
           <div className="flex gap-3">
-            <button onClick={mark} className="text-sm text-blue-600 hover:text-blue-800 px-3 py-2 rounded-md cursor-pointer">
+            <button onClick={mark} className="text-sm text-white px-3 py-2 rounded-md cursor-pointer">
               Mark all as read
             </button>
-            <button onClick={deleteAll} className="bg-red-400 text-white px-3 py-2 rounded-md text-sm hover:bg-red-600 cursor-pointer">
+            <button onClick={deleteAll} className=" text-white px-3 py-2 rounded-md text-sm border border-white cursor-pointer">
               Delete all
             </button>
           </div>

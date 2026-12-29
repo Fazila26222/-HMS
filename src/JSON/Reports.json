@@ -1,7 +1,7 @@
 {
     "filter": {
         "reportType": [
-            "Patienta",
+            "Patients",
             "Appointments",
             "Finance",
             "Pharmacy",
@@ -35,190 +35,188 @@
             "Cancelled"
         ]
     },
-
-"cards": [
-    {
-        "id": 1,
-        "title": "Total Patients",
-        "number": 1230,
-        "change": "+12%",
-        "description": "from last month",
-        "icon": "faUser"
-    },
-    {
-        "id": 2,
-        "title": "Total Appointment",
-        "number": 850,
-        "change": "+8%",
-        "description": "from last month",
-        "icon": "faCalendarCheck"
-    },
-    {
-        "id": 3,
-        "title": "Total Revenue",
-        "number": 900,
-        "change": "+15%",
-        "description": "from last month",
-        "icon": "faMoneyBillTrendUp"
-    },
-    {
-        "id": 4,
-        "title": "Total Expenses",
-        "number": 200,
-        "change": "-5%",
-        "description": "from last month",
-        "icon": "faMoneyBillTransfer"
-    },
-    {
-        "id": 5,
-        "title": "Net Profit",
-        "number": 500,
-        "change": "+18%",
-        "description": "from last month",
-        "icon": "faSackDollar"
-    },
-    {
-        "id": 6,
-        "title": "Bed Occupancy",
-        "number": "75%",
-        "change": "+3%",
-        "description": "from last month",
-        "icon": "faBed"
+    "cards": [
+        {
+            "id": 1,
+            "title": "Total Patients",
+            "number": 1230,
+            "change": "+12%",
+            "description": "from last month",
+            "icon": "faUser"
+        },
+        {
+            "id": 2,
+            "title": "Total Appointment",
+            "number": 850,
+            "change": "+8%",
+            "description": "from last month",
+            "icon": "faCalendarCheck"
+        },
+        {
+            "id": 3,
+            "title": "Total Revenue",
+            "number": 900,
+            "change": "+15%",
+            "description": "from last month",
+            "icon": "faMoneyBillTrendUp"
+        },
+        {
+            "id": 4,
+            "title": "Total Expenses",
+            "number": 200,
+            "change": "-5%",
+            "description": "from last month",
+            "icon": "faMoneyBillTransfer"
+        },
+        {
+            "id": 5,
+            "title": "Net Profit",
+            "number": 500,
+            "change": "+18%",
+            "description": "from last month",
+            "icon": "faSackDollar"
+        },
+        {
+            "id": 6,
+            "title": "Bed Occupancy",
+            "number": "75%",
+            "change": "+3%",
+            "description": "from last month",
+            "icon": "faBed"
+        }
+    ],
+    "record": {
+        "patients": [
+            {
+                "id": 1,
+                "name": "Fazila Ahmadi",
+                "date": "2026-12-24",
+                "departement": "Neurology",
+                "doctor": "Dr.Naderi",
+                "statuses": "Completed"
+            },
+            {
+                "id": 2,
+                "name": "Sharara Naderi",
+                "date": "2026-12-26",
+                "departement": "Cardiology",
+                "doctor": "Dr.Heravi",
+                "statuses": "Pending"
+            },
+            {
+                "id": 3,
+                "name": "Hajar Alizada",
+                "date": "2026-12-28",
+                "departement": "Emergency",
+                "doctor": "Dr.Ahmadi",
+                "statuses": "Completed"
+            },
+            {
+                "id": 4,
+                "name": "Mahtaba Heravi",
+                "date": "2026-12-20",
+                "departement": "Pediatrics",
+                "doctor": "Dr.Alizada",
+                "statuses": "Cancelled"
+            }
+        ],
+        "appointments": [
+            {
+                "id": 1,
+                "patient": "Fazila Ahmadi",
+                "date": "2026-12-24",
+                "departement": "Cardiology",
+                "doctor": "Dr.Naderi",
+                "statuses": "Completed"
+            },
+            {
+                "id": 2,
+                "patient": "Sharara Naderi",
+                "date": "2026-12-26",
+                "departement": "Neurology",
+                "doctor": "Dr.Heravi",
+                "statuses": "Pending"
+            },
+            {
+                "id": 3,
+                "patient": "Hajar Alizada",
+                "date": "2026-12-28",
+                "departement": "Pediatrics",
+                "doctor": "Dr.Ahmadi",
+                "statuses": "Completed"
+            },
+            {
+                "id": 4,
+                "patient": "Mahtaba Heravi",
+                "date": "2026-12-28",
+                "departement": "Emergency ",
+                "doctor": "Dr.Alizada",
+                "statuses": "Cancelled"
+            }
+        ],
+        "finance": [
+            {
+                "id": 1,
+                "date": "2026-12-20",
+                "departement": "Pediatrics",
+                "doctor": "Dr.Alizada",
+                "type": "Revenue",
+                "amount": 5500
+            },
+            {
+                "id": 2,
+                "date": "2026-12-24",
+                "departement": "Neurology",
+                "doctor": "Dr.Naderi",
+                "type": "Expense",
+                "amount": 2400
+            },
+            {
+                "id": 3,
+                "date": "2026-12-26",
+                "departement": "Cardiology",
+                "doctor": "Dr.Heravi",
+                "type": "Revenue",
+                "amount": 3000
+            },
+            {
+                "id": 4,
+                "date": "2026-12-28",
+                "departement": "Emergency",
+                "doctor": "Dr.Ahmadi",
+                "type": "Expense",
+                "amount": 500
+            }
+        ],
+        "beds": [
+            {
+                "id": 1,
+                "date": "2026-12-24",
+                "departement": "Neurology",
+                "bedNumber": "A-101",
+                "statuses": "Occupied"
+            },
+            {
+                "id": 2,
+                "date": "2026-12-26",
+                "departement": "Cardiology",
+                "bedNumber": "A-102",
+                "statuses": "Available"
+            },
+            {
+                "id": 3,
+                "date": "2026-12-28",
+                "departement": "Emergency",
+                "bedNumber": "A-103",
+                "statuses": "Occupied"
+            },
+            {
+                "id": 4,
+                "date": "2026-12-20",
+                "departement": "Pediatrics",
+                "bedNumber": "A-104",
+                "statuses": "Available"
+            }
+        ]
     }
-],
-"record":{
-    "patients":[
-        {
-            "id":1,
-            "name":"Fazila Ahmadi",
-            "dete":"2026-12-24",
-            "departement":"Neurology",
-            "doctor":"Dr.Naderi",
-            "statuses":"Completed"
-        },
-         {
-            "id":2,
-            "name":"Sharara Naderi",
-            "dete":"2026-12-26",
-            "departement":"Cardiology",
-            "doctor":"Dr.Heravi",
-            "statuses":"Pending"
-        },
-         {
-            "id":3,
-            "name":"Hajar Alizada",
-            "dete":"2026-12-28",
-            "departement":"Emergency",
-            "doctor":"Dr.Ahmadi",
-            "statuses":"Completed"
-        },
-         {
-            "id":4,
-            "name":"Mahtaba Heravi",
-            "dete":"2026-12-20",
-            "departement":"Pediatrics",
-            "doctor":"Dr.Alizada",
-            "statuses":"Cancelled"
-        }
-    ],
-    "appointments":[
-         {
-            "id":1,
-            "patient":"Fazila Ahmadi",
-            "dete":"2026-12-24",
-            "departement":"Neurology",
-            "doctor":"Dr.Naderi",
-            "statuses":"Completed"
-        },
-         {
-            "id":2,
-            "patient":"Sharara Naderi",
-            "dete":"2026-12-26",
-            "departement":"Cardiology",
-            "doctor":"Dr.Heravi",
-            "statuses":"Pending"
-        },
-         {
-            "id":3,
-            "patient":"Hajar Alizada",
-            "dete":"2026-12-28",
-            "departement":"Emergency",
-            "doctor":"Dr.Ahmadi",
-            "statuses":"Completed"
-        },
-         {
-            "id":4,
-            "patient":"Mahtaba Heravi",
-            "dete":"2026-12-20",
-            "departement":"Pediatrics",
-            "doctor":"Dr.Alizada",
-            "statuses":"Cancelled"
-        }
-    ],
-    "finance":[
-          {
-            "id":1,
-            "dete":"2026-12-20",
-            "departement":"Pediatrics",
-            "doctor":"Dr.Alizada",
-            "type":"Revenue",
-            "amount":"5500"
-        },
-        {
-            "id":2,
-            "dete":"2026-12-24",
-            "departement":"Neurology",
-            "doctor":"Dr.Naderi",
-            "type":"Expense",
-            "amount":"2400"
-        },
-         {
-            "id":3,
-            "dete":"2026-12-26",
-            "departement":"Cardiology",
-            "doctor":"Dr.Heravi",
-            "type":"Revenue",
-            "amount":"3000"
-        },
-         {
-            "id":4,
-            "dete":"2026-12-28",
-            "departement":"Emergency",
-            "doctor":"Dr.Ahmadi",
-           "type":"Expense",
-            "amount":"500"
-        }
-
-    ],
-    "beds":[
-             {
-            "id":1,
-            "dete":"2026-12-24",
-            "departement":"Neurology",
-             "bedNumber":"A-101",
-            "statuses":"Occupied"
-        },
-         {
-            "id":2,
-            "dete":"2026-12-26",
-            "departement":"Cardiology",
-            "bedNumber":"A-102",
-            "statuses":"Available"
-        },
-         {
-            "id":3,
-            "dete":"2026-12-28",
-            "departement":"Emergency",
-            "bedNumber":"A-103",
-            "statuses":"Occupied"
-        },
-         {
-            "id":4,
-            "dete":"2026-12-20",
-            "departement":"Pediatrics",
-            "bedNumber":"A-104",
-            "statuses":"Available"
-        }
-    ]
-}
 }

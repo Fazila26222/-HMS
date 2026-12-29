@@ -1,12 +1,12 @@
 import { SAData } from "../JSON/Dashbord.json"
 export default function StaffAttendance({data}) {
   return (
-    <div className=" bg-white shadow-sm rounded-lg border border-gray-200">
-       <div className="flex items-center justify-between  p-4">
-        <h2 className="text-lg">Staff Attendance</h2>
-        <span className="text-sm text-gray-500">13 / 13 today . 0%</span>
+    <div className=" bg-white shadow-sm rounded-lg">
+       <div className="flex items-center justify-between bg-blue-500 p-4 rounded-lg">
+        <h2 className="text-white">Staff Attendance</h2>
+        <span className="text-sm text-white">13 / 13 today . 0%</span>
        </div>
-       <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] items-center bg-gray-100 px-2 py-4 text-gray-700 font-bold">
+       <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] items-center px-2 py-4 text-gray-700 font-bold">
         <span>Role</span>
         <span>Total</span>
         <span>Present</span>

@@ -1,0 +1,63 @@
+{
+    "monuthlyPatient":
+    [
+        {
+        "month":"Jan",
+         "patient":100
+    },
+     {
+        "month":"Feb",
+        "patient":170
+    },
+     {
+        "month":"Mar",
+        "patient":110
+    },
+     {
+        "month":"Apr",
+        "patient":130
+    },
+     {
+        "month":"May",
+        "patient":180
+    },
+     {
+        "month":"Jun",
+        "patient":140
+    },
+     {
+        "month":"Jul",
+        "patient":80
+    },
+     {
+        "month":"Aug",
+        "patient":150
+    },
+     {
+        "month":"Sep",
+        "patient":200
+    },
+     {
+        "month":"Oct",
+        "patient":180
+    },
+     {
+        "month":"Nov",
+        "patient":120
+    },
+     {
+        "month":"Dec",
+        "patient":90
+    }
+    ],
+    "patientType":[
+        {
+            "name": "Inpatient",
+            "value": 350
+        },
+        {
+            "name": "Outpatient",
+            "value": 650
+        }
+    ]
+}

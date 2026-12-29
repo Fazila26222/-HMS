@@ -21,10 +21,10 @@ export default function IncomeByModule({ data }) {
   };
   return (
     <div className="bg-white rounded-lg shadow-lg border border-gray-200">
-      <div className="p-4">
-        <h2 className="text-lg">Income By Module . Dec 2026 </h2>
+      <div className="p-4 bg-blue-500 rounded-lg">
+        <h2 className="text-white">Income By Module . Dec 2026 </h2>
       </div>
-      <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] items-center bg-gray-100 px-3 py-4 text-gray-700 font-bold">
+      <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] items-center px-3 py-4 text-gray-700 font-bold">
         <span>Module</span>
         <span>Income</span>
         <span>Share</span>
