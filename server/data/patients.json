@@ -1,0 +1,612 @@
+[
+  {
+    "id": "PAT-001",
+    "doctorId": "",
+    "fullName": "Khalil Nader",
+    "age": 45,
+    "gender": "Male",
+    "dateOfBirth": "",
+    "bloodGroup": "B+",
+    "phone": "+93 700 215 884",
+    "address": "Khair Khana, Kabul",
+    "registrationDate": "2026-03-14",
+    "emergencyName": "",
+    "emergencyPhone": "",
+    "allergies": "",
+    "status": "Active",
+    "photo": "",
+    "medicalHistory": "",
+    "tests": [
+      {
+        "name": "Blood count",
+        "date": "2026-12-17",
+        "status": "Pending"
+      }
+    ],
+    "results": {
+      "Hemoglobin": {
+        "value": "13.8 g/dL",
+        "status": "Normal"
+      },
+      "Cholesterol": {
+        "value": "182 mg/dL",
+        "status": "Normal"
+      },
+      "Blood sugar": {
+        "value": "126 mg/dL",
+        "status": "High"
+      },
+      "Platelets": {
+        "value": "250k /µL",
+        "status": "Normal"
+      }
+    },
+    "testsPerMonth": [
+      12,
+      20,
+      17,
+      30,
+      26,
+      38
+    ],
+    "visits": [],
+    "admissions": [],
+    "records": [
+      {
+        "date": "2026-12-17",
+        "type": "Lab Report",
+        "title": "Blood count",
+        "note": "Hemoglobin: 13.8 g/dL (Normal); Cholesterol: 182 mg/dL (Normal); Blood sugar: 126 mg/dL (High); Platelets: 250k /µL (Normal)."
+      }
+    ]
+  },
+  {
+    "id": "PAT-002",
+    "doctorId": "",
+    "fullName": "Halim Poya",
+    "age": 38,
+    "gender": "Male",
+    "dateOfBirth": "",
+    "bloodGroup": "A+",
+    "phone": "+93 799 341 572",
+    "address": "Karte Se, Kabul",
+    "registrationDate": "2025-11-02",
+    "emergencyName": "",
+    "emergencyPhone": "",
+    "allergies": "",
+    "status": "Inactive",
+    "photo": "",
+    "medicalHistory": "",
+    "tests": [
+      {
+        "name": "Lipid profile",
+        "date": "2026-12-10",
+        "status": "Done"
+      }
+    ],
+    "results": {
+      "Hemoglobin": {
+        "value": "14.2 g/dL",
+        "status": "Normal"
+      },
+      "Cholesterol": {
+        "value": "210 mg/dL",
+        "status": "High"
+      },
+      "Blood sugar": {
+        "value": "95 mg/dL",
+        "status": "Normal"
+      },
+      "Platelets": {
+        "value": "240k /µL",
+        "status": "Normal"
+      }
+    },
+    "testsPerMonth": [
+      8,
+      10,
+      12,
+      9,
+      15,
+      14
+    ],
+    "visits": [],
+    "admissions": [],
+    "records": [
+      {
+        "date": "2026-12-10",
+        "type": "Lab Report",
+        "title": "Lipid profile",
+        "note": "Hemoglobin: 14.2 g/dL (Normal); Cholesterol: 210 mg/dL (High); Blood sugar: 95 mg/dL (Normal); Platelets: 240k /µL (Normal)."
+      }
+    ]
+  },
+  {
+    "id": "PAT-003",
+    "doctorId": "",
+    "fullName": "Sara Ahmadi",
+    "age": 29,
+    "gender": "Female",
+    "dateOfBirth": "",
+    "bloodGroup": "O+",
+    "phone": "+93 788 652 109",
+    "address": "Jebrael, Herat",
+    "registrationDate": "2026-06-21",
+    "emergencyName": "",
+    "emergencyPhone": "",
+    "allergies": "",
+    "status": "Active",
+    "photo": "",
+    "medicalHistory": "",
+    "tests": [
+      {
+        "name": "Complete blood count",
+        "date": "2026-12-15",
+        "status": "Done"
+      }
+    ],
+    "results": {
+      "Hemoglobin": {
+        "value": "12.9 g/dL",
+        "status": "Normal"
+      },
+      "Cholesterol": {
+        "value": "170 mg/dL",
+        "status": "Normal"
+      },
+      "Blood sugar": {
+        "value": "88 mg/dL",
+        "status": "Normal"
+      },
+      "Platelets": {
+        "value": "310k /µL",
+        "status": "Normal"
+      }
+    },
+    "testsPerMonth": [
+      23,
+      8,
+      30,
+      19,
+      16,
+      37
+    ],
+    "visits": [],
+    "admissions": [],
+    "records": [
+      {
+        "date": "2026-12-15",
+        "type": "Lab Report",
+        "title": "Complete blood count",
+        "note": "Hemoglobin: 12.9 g/dL (Normal); Cholesterol: 170 mg/dL (Normal); Blood sugar: 88 mg/dL (Normal); Platelets: 310k /µL (Normal)."
+      }
+    ]
+  },
+  {
+    "id": "PAT-004",
+    "doctorId": "",
+    "fullName": "Ahmad Karimi",
+    "age": 52,
+    "gender": "Male",
+    "dateOfBirth": "",
+    "bloodGroup": "AB+",
+    "phone": "+93 777 418 963",
+    "address": "Dehdadi, Balkh",
+    "registrationDate": "2025-08-19",
+    "emergencyName": "",
+    "emergencyPhone": "",
+    "allergies": "",
+    "status": "Active",
+    "photo": "",
+    "medicalHistory": "",
+    "tests": [
+      {
+        "name": "HbA1c",
+        "date": "2026-12-16",
+        "status": "Pending"
+      }
+    ],
+    "results": {
+      "Hemoglobin": {
+        "value": "14.8 g/dL",
+        "status": "Normal"
+      },
+      "Cholesterol": {
+        "value": "245 mg/dL",
+        "status": "High"
+      },
+      "Blood sugar": {
+        "value": "182 mg/dL",
+        "status": "High"
+      },
+      "Platelets": {
+        "value": "225k /µL",
+        "status": "Normal"
+      }
+    },
+    "testsPerMonth": [
+      11,
+      31,
+      36,
+      22,
+      11,
+      16
+    ],
+    "visits": [],
+    "admissions": [],
+    "records": [
+      {
+        "date": "2026-12-16",
+        "type": "Lab Report",
+        "title": "HbA1c",
+        "note": "Hemoglobin: 14.8 g/dL (Normal); Cholesterol: 245 mg/dL (High); Blood sugar: 182 mg/dL (High); Platelets: 225k /µL (Normal)."
+      }
+    ]
+  },
+  {
+    "id": "PAT-005",
+    "doctorId": "",
+    "fullName": "Fatima Rahimi",
+    "age": 34,
+    "gender": "Female",
+    "dateOfBirth": "",
+    "bloodGroup": "O-",
+    "phone": "+93 700 927 346",
+    "address": "Pul-e-Surkh, Kabul",
+    "registrationDate": "2026-02-08",
+    "emergencyName": "",
+    "emergencyPhone": "",
+    "allergies": "",
+    "status": "Active",
+    "photo": "",
+    "medicalHistory": "",
+    "tests": [
+      {
+        "name": "Iron panel",
+        "date": "2026-12-12",
+        "status": "Done"
+      }
+    ],
+    "results": {
+      "Hemoglobin": {
+        "value": "10.4 g/dL",
+        "status": "Low"
+      },
+      "Cholesterol": {
+        "value": "160 mg/dL",
+        "status": "Normal"
+      },
+      "Blood sugar": {
+        "value": "92 mg/dL",
+        "status": "Normal"
+      },
+      "Platelets": {
+        "value": "380k /µL",
+        "status": "High"
+      }
+    },
+    "testsPerMonth": [
+      14,
+      20,
+      16,
+      14,
+      20,
+      22
+    ],
+    "visits": [],
+    "admissions": [],
+    "records": [
+      {
+        "date": "2026-12-12",
+        "type": "Lab Report",
+        "title": "Iron panel",
+        "note": "Hemoglobin: 10.4 g/dL (Low); Cholesterol: 160 mg/dL (Normal); Blood sugar: 92 mg/dL (Normal); Platelets: 380k /µL (High)."
+      }
+    ]
+  },
+  {
+    "id": "PAT-006",
+    "doctorId": "",
+    "fullName": "Yusuf Naseri",
+    "age": 61,
+    "gender": "Male",
+    "dateOfBirth": "",
+    "bloodGroup": "A-",
+    "phone": "+93 770 583 217",
+    "address": "Kama Road, Jalalabad",
+    "registrationDate": "2024-10-27",
+    "emergencyName": "",
+    "emergencyPhone": "",
+    "allergies": "",
+    "status": "Active",
+    "photo": "",
+    "medicalHistory": "",
+    "tests": [
+      {
+        "name": "Lipid profile",
+        "date": "2026-12-14",
+        "status": "Done"
+      }
+    ],
+    "results": {
+      "Hemoglobin": {
+        "value": "13.1 g/dL",
+        "status": "Normal"
+      },
+      "Cholesterol": {
+        "value": "260 mg/dL",
+        "status": "High"
+      },
+      "Blood sugar": {
+        "value": "140 mg/dL",
+        "status": "High"
+      },
+      "Platelets": {
+        "value": "205k /µL",
+        "status": "Normal"
+      }
+    },
+    "testsPerMonth": [
+      14,
+      8,
+      11,
+      24,
+      24,
+      14
+    ],
+    "visits": [],
+    "admissions": [],
+    "records": [
+      {
+        "date": "2026-12-14",
+        "type": "Lab Report",
+        "title": "Lipid profile",
+        "note": "Hemoglobin: 13.1 g/dL (Normal); Cholesterol: 260 mg/dL (High); Blood sugar: 140 mg/dL (High); Platelets: 205k /µL (Normal)."
+      }
+    ]
+  },
+  {
+    "id": "PAT-007",
+    "doctorId": "",
+    "fullName": "Maryam Sadiqi",
+    "age": 41,
+    "gender": "Female",
+    "dateOfBirth": "",
+    "bloodGroup": "B-",
+    "phone": "+93 799 604 825",
+    "address": "Taimani, Kabul",
+    "registrationDate": "2026-09-30",
+    "emergencyName": "",
+    "emergencyPhone": "",
+    "allergies": "",
+    "status": "Active",
+    "photo": "",
+    "medicalHistory": "",
+    "tests": [
+      {
+        "name": "Thyroid panel",
+        "date": "2026-12-17",
+        "status": "Pending"
+      }
+    ],
+    "results": {
+      "Hemoglobin": {
+        "value": "12.2 g/dL",
+        "status": "Normal"
+      },
+      "Cholesterol": {
+        "value": "190 mg/dL",
+        "status": "Normal"
+      },
+      "Blood sugar": {
+        "value": "99 mg/dL",
+        "status": "Normal"
+      },
+      "Platelets": {
+        "value": "265k /µL",
+        "status": "Normal"
+      }
+    },
+    "testsPerMonth": [
+      37,
+      30,
+      12,
+      16,
+      27,
+      32
+    ],
+    "visits": [],
+    "admissions": [],
+    "records": [
+      {
+        "date": "2026-12-17",
+        "type": "Lab Report",
+        "title": "Thyroid panel",
+        "note": "Hemoglobin: 12.2 g/dL (Normal); Cholesterol: 190 mg/dL (Normal); Blood sugar: 99 mg/dL (Normal); Platelets: 265k /µL (Normal)."
+      }
+    ]
+  },
+  {
+    "id": "PAT-008",
+    "doctorId": "",
+    "fullName": "Marwa Grami",
+    "age": 25,
+    "gender": "Female",
+    "dateOfBirth": "",
+    "bloodGroup": "AB-",
+    "phone": "+93 786 239 740",
+    "address": "Shahr-e-Naw, Herat",
+    "registrationDate": "2026-04-12",
+    "emergencyName": "",
+    "emergencyPhone": "",
+    "allergies": "",
+    "status": "Active",
+    "photo": "",
+    "medicalHistory": "",
+    "tests": [
+      {
+        "name": "Blood count",
+        "date": "2026-12-11",
+        "status": "Done"
+      }
+    ],
+    "results": {
+      "Hemoglobin": {
+        "value": "15 g/dL",
+        "status": "Normal"
+      },
+      "Cholesterol": {
+        "value": "150 mg/dL",
+        "status": "Normal"
+      },
+      "Blood sugar": {
+        "value": "85 mg/dL",
+        "status": "Normal"
+      },
+      "Platelets": {
+        "value": "290k /µL",
+        "status": "Normal"
+      }
+    },
+    "testsPerMonth": [
+      35,
+      16,
+      29,
+      24,
+      23,
+      29
+    ],
+    "visits": [],
+    "admissions": [],
+    "records": [
+      {
+        "date": "2026-12-11",
+        "type": "Lab Report",
+        "title": "Blood count",
+        "note": "Hemoglobin: 15 g/dL (Normal); Cholesterol: 150 mg/dL (Normal); Blood sugar: 85 mg/dL (Normal); Platelets: 290k /µL (Normal)."
+      }
+    ]
+  },
+  {
+    "id": "PAT-009",
+    "doctorId": "",
+    "fullName": "Shukriya Etemadi",
+    "age": 33,
+    "gender": "Female",
+    "dateOfBirth": "",
+    "bloodGroup": "O+",
+    "phone": "+93 700 816 453",
+    "address": "Aino Mina, Kandahar",
+    "registrationDate": "2025-12-05",
+    "emergencyName": "",
+    "emergencyPhone": "",
+    "allergies": "",
+    "status": "Inactive",
+    "photo": "",
+    "medicalHistory": "",
+    "tests": [
+      {
+        "name": "Fasting glucose",
+        "date": "2026-12-09",
+        "status": "Done"
+      }
+    ],
+    "results": {
+      "Hemoglobin": {
+        "value": "11.8 g/dL",
+        "status": "Low"
+      },
+      "Cholesterol": {
+        "value": "205 mg/dL",
+        "status": "High"
+      },
+      "Blood sugar": {
+        "value": "168 mg/dL",
+        "status": "High"
+      },
+      "Platelets": {
+        "value": "170k /µL",
+        "status": "Low"
+      }
+    },
+    "testsPerMonth": [
+      32,
+      28,
+      11,
+      33,
+      11,
+      8
+    ],
+    "visits": [],
+    "admissions": [],
+    "records": [
+      {
+        "date": "2026-12-09",
+        "type": "Lab Report",
+        "title": "Fasting glucose",
+        "note": "Hemoglobin: 11.8 g/dL (Low); Cholesterol: 205 mg/dL (High); Blood sugar: 168 mg/dL (High); Platelets: 170k /µL (Low)."
+      }
+    ]
+  },
+  {
+    "id": "PAT-010",
+    "doctorId": "",
+    "fullName": "Bahram Naderi",
+    "age": 7,
+    "gender": "Male",
+    "dateOfBirth": "",
+    "bloodGroup": "A+",
+    "phone": "+93 788 371 029",
+    "address": "Wazir Akbar Khan, Kabul",
+    "registrationDate": "2026-07-18",
+    "emergencyName": "",
+    "emergencyPhone": "",
+    "allergies": "",
+    "status": "Active",
+    "photo": "",
+    "medicalHistory": "",
+    "tests": [
+      {
+        "name": "Liver function",
+        "date": "2026-12-13",
+        "status": "Pending"
+      }
+    ],
+    "results": {
+      "Hemoglobin": {
+        "value": "14 g/dL",
+        "status": "Normal"
+      },
+      "Cholesterol": {
+        "value": "188 mg/dL",
+        "status": "Normal"
+      },
+      "Blood sugar": {
+        "value": "104 mg/dL",
+        "status": "Normal"
+      },
+      "Platelets": {
+        "value": "255k /µL",
+        "status": "Normal"
+      }
+    },
+    "testsPerMonth": [
+      11,
+      25,
+      8,
+      17,
+      24,
+      14
+    ],
+    "visits": [],
+    "admissions": [],
+    "records": [
+      {
+        "date": "2026-12-13",
+        "type": "Lab Report",
+        "title": "Liver function",
+        "note": "Hemoglobin: 14 g/dL (Normal); Cholesterol: 188 mg/dL (Normal); Blood sugar: 104 mg/dL (Normal); Platelets: 255k /µL (Normal)."
+      }
+    ]
+  }
+]

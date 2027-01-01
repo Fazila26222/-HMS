@@ -1,0 +1,20 @@
+[
+  {
+    "id": "APT-001",
+    "patientId": "PAT-002",
+    "doctorId": "DOC-003",
+    "date": "2027-01-11",
+    "time": "12:00",
+    "reason": "Checking prescription",
+    "status": "Scheduled"
+  },
+  {
+    "id": "APT-002",
+    "patientId": "PAT-003",
+    "doctorId": "DOC-005",
+    "date": "2027-02-09",
+    "time": "11:30",
+    "reason": "Consultation",
+    "status": "Cancelled"
+  }
+]

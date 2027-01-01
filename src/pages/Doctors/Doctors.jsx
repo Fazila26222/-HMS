@@ -8,11 +8,11 @@ import {
   faBuilding,
   faTriangleExclamation,
 } from "@fortawesome/free-solid-svg-icons";
-import DoctorFilters from "./Components/DoctorFilters.jsx";
-import DoctorTable from "./Components/DoctorTable.jsx";
-import DoctorForm from "./Components/DoctorForm.jsx";
-import DoctorInfoCard from "./Components/DoctorInfoCard.jsx";
-import usePersistentState, { STORAGE_KEYS } from "../../hooks/usePersistentState.js";
+import DoctorFilters from "./components/DoctorFilters.jsx";
+import DoctorTable from "./components/DoctorTable.jsx";
+import DoctorForm from "./components/DoctorForm.jsx";
+import DoctorInfoCard from "./components/DoctorInfoCard.jsx";
+import useCollection from "../../hooks/useCollection.js";
 
 const DEPARTMENTS = [
   "Cardiology",
@@ -24,155 +24,6 @@ const DEPARTMENTS = [
   "General Medicine",
   "Emergency",
 ];
-
-export const initialDoctors = [
-  {
-    id: "DOC-001",
-    fullName: "Dr. Fazela Ahmadi",
-    gender: "Female",
-    dateOfBirth: "1984-03-12",
-    bloodGroup: "A+",
-    phone: "+93 700 123 451",
-    email: "fazela.ahmadi@newlife.com",
-    address: "Shahr-e-Naw",
-    city: "Kabul",
-    specialization: "Cardiologist",
-    department: "Cardiology",
-    qualification: "MD, Cardiology",
-    experience: 14,
-    licenseNumber: "AF-MED-10234",
-    consultationFee: 1500,
-    joiningDate: "2015-06-01",
-    employmentType: "Full-time",
-    workingDays: ["Sun", "Mon", "Tue", "Wed", "Thu"],
-    startTime: "09:00",
-    endTime: "16:00",
-    status: "Active",
-  },
-  {
-    id: "DOC-002",
-    fullName: "Dr. Sharara Naderi",
-    gender: "Female",
-    dateOfBirth: "1988-07-22",
-    bloodGroup: "O+",
-    phone: "+93 700 123 452",
-    email: "sharara.naderi@newlife.com",
-    address: "Karte Seh",
-    city: "Kabul",
-    specialization: "Pediatrician",
-    department: "Pediatrics",
-    qualification: "MD, Pediatrics",
-    experience: 9,
-    licenseNumber: "AF-MED-10235",
-    consultationFee: 1200,
-    joiningDate: "2018-09-10",
-    employmentType: "Full-time",
-    workingDays: ["Sat", "Sun", "Mon", "Wed"],
-    startTime: "08:00",
-    endTime: "14:00",
-    status: "Active",
-  },
-  {
-    id: "DOC-003",
-    fullName: "Dr. Hajar Ali Zada",
-    gender: "Female",
-    dateOfBirth: "1998-04-15",
-    bloodGroup: "B+",
-    phone: "+93 700 123 453",
-    email: "hajar.alizada@newlife.com",
-    address: "Dasht-e-Barchi",
-    city: "Kabul",
-    specialization: "General Physician",
-    department: "General Medicine",
-    qualification: "MD, General Medicine",
-    experience: 3,
-    licenseNumber: "AF-MED-10236",
-    consultationFee: 800,
-    joiningDate: "2023-08-01",
-    employmentType: "Full-time",
-    workingDays: ["Sat", "Sun", "Mon", "Tue", "Wed"],
-    startTime: "09:00",
-    endTime: "15:00",
-    status: "Active",
-  },
-  {
-    id: "DOC-004",
-    fullName: "Dr. Habiba Najafi",
-    gender: "Female",
-    dateOfBirth: "1985-06-18",
-    bloodGroup: "AB+",
-    phone: "+93 700 123 454",
-    email: "habiba.najafi@newlife.com",
-    address: "Macroyan",
-    city: "Kabul",
-    specialization: "Neurologist",
-    department: "Neurology",
-    qualification: "MD, Neurology",
-    experience: 13,
-    licenseNumber: "AF-MED-10237",
-    consultationFee: 1600,
-    joiningDate: "2016-04-15",
-    employmentType: "Full-time",
-    workingDays: ["Sun", "Tue", "Thu"],
-    startTime: "10:00",
-    endTime: "17:00",
-    status: "Active",
-  },
-  {
-    id: "DOC-005",
-    fullName: "Dr. Bashir Hussain Ebrahimi",
-    gender: "Male",
-    dateOfBirth: "1979-11-05",
-    bloodGroup: "B+",
-    phone: "+93 700 123 455",
-    email: "bashir.ebrahimi@newlife.com",
-    address: "Wazir Akbar Khan",
-    city: "Kabul",
-    specialization: "Orthopedic Surgeon",
-    department: "Orthopedics",
-    qualification: "MD, Orthopedic Surgery",
-    experience: 18,
-    licenseNumber: "AF-MED-10238",
-    consultationFee: 2000,
-    joiningDate: "2012-01-15",
-    employmentType: "Full-time",
-    workingDays: ["Sat", "Sun", "Mon", "Wed", "Thu"],
-    startTime: "09:00",
-    endTime: "16:00",
-    status: "Active",
-  },
-  {
-    id: "DOC-006",
-    fullName: "Dr. Fariba Rasouli",
-    gender: "Female",
-    dateOfBirth: "1990-09-14",
-    bloodGroup: "A-",
-    phone: "+93 700 123 456",
-    email: "fariba.rasouli@newlife.com",
-    address: "Karte Char",
-    city: "Kabul",
-    specialization: "Dermatologist",
-    department: "Dermatology",
-    qualification: "MD, Dermatology",
-    experience: 7,
-    licenseNumber: "AF-MED-10239",
-    consultationFee: 1000,
-    joiningDate: "2020-02-03",
-    employmentType: "Part-time",
-    workingDays: ["Tue", "Wed", "Fri"],
-    startTime: "11:00",
-    endTime: "15:00",
-    status: "Inactive",
-  },
-];
-
-const getNextId = (list) => {
-  const max = list.reduce(
-    (m, d) => Math.max(m, parseInt(d.id.replace("DOC-", ""), 10) || 0),
-    0
-  );
-  return `DOC-${String(max + 1).padStart(3, "0")}`;
-};
 
 function StatCard({ icon, label, value }) {
   return (
@@ -189,7 +40,16 @@ function StatCard({ icon, label, value }) {
 }
 
 export default function Doctors() {
-  const [doctors, setDoctors] = usePersistentState(STORAGE_KEYS.doctors, initialDoctors);
+  // Doctors are read from, and saved to, server/data/doctors.json through the API.
+  const {
+    items: doctors,
+    loading,
+    error: errorMsg,
+    create: createDoctor,
+    update: updateDoctor,
+    remove: removeDoctors,
+  } = useCollection("doctors");
+
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
@@ -232,19 +92,22 @@ export default function Doctors() {
     setEditingDoctor(null);
   };
 
-  const handleSave = (data) => {
+  // Saves to the JSON file first. If it fails the error is shown inside the form.
+  const handleSave = async (data) => {
     if (editingDoctor) {
-      setDoctors((prev) =>
-        prev.map((d) => (d.id === editingDoctor.id ? { ...d, ...data } : d))
-      );
+      await updateDoctor(editingDoctor.id, data);
     } else {
-      setDoctors((prev) => [...prev, { ...data, id: getNextId(prev) }]);
+      await createDoctor(data);
     }
     closeForm();
   };
 
-  const confirmDelete = () => {
-    setDoctors((prev) => prev.filter((d) => d.id !== deletingDoctor.id));
+  const confirmDelete = async () => {
+    try {
+      await removeDoctors(deletingDoctor.id);
+    } catch {
+      /* the red banner shows the message */
+    }
     setDeletingDoctor(null);
   };
 
@@ -271,6 +134,12 @@ export default function Doctors() {
         </button>
       </div>
 
+      {errorMsg && (
+        <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3">
+          {errorMsg}
+        </div>
+      )}
+
       {/* Statistics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard icon={faUserDoctor} label="Total Doctors" value={total} />
@@ -294,12 +163,16 @@ export default function Doctors() {
       />
 
       {/* Table */}
-      <DoctorTable
-        doctors={filteredDoctors}
-        onView={setViewingDoctor}
-        onEdit={openEdit}
-        onDelete={setDeletingDoctor}
-      />
+      {loading ? (
+        <p className="text-gray-500">Loading doctors...</p>
+      ) : (
+        <DoctorTable
+          doctors={filteredDoctors}
+          onView={setViewingDoctor}
+          onEdit={openEdit}
+          onDelete={setDeletingDoctor}
+        />
+      )}
 
       {/* Add / Edit form */}
       {formOpen && (

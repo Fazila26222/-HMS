@@ -31,6 +31,15 @@ export const getAgeDetail = (dob) => {
   return `${years} Year, ${months} Month, ${days} Day`;
 };
 
+// Patients imported from the laboratory data have a stored age instead of a date of birth.
+// Use the date of birth when there is one, otherwise the stored age.
+export const ageInYears = (p) => (p.dateOfBirth ? getAge(p.dateOfBirth) : p.age ?? "");
+
+export const getAgeLabel = (p) => {
+  if (p.dateOfBirth) return getAgeDetail(p.dateOfBirth);
+  return p.age !== undefined && p.age !== null && p.age !== "" ? `${p.age} Year` : "—";
+};
+
 export const formatDate = (value) =>
   value
     ? new Date(value).toLocaleDateString("en-GB", {
@@ -58,7 +67,7 @@ const toRows = (patients) =>
     p.id,
     p.fullName,
     p.gender,
-    getAge(p.dateOfBirth),
+    ageInYears(p),
     formatDate(p.dateOfBirth),
     p.bloodGroup || "—",
     p.phone,

@@ -8,6 +8,7 @@ import {
   faBriefcase,
   faFloppyDisk,
 } from "@fortawesome/free-solid-svg-icons";
+import PhotoUpload from "../../../components/PhotoUpload.jsx";
 
 const inputClass =
   "w-full px-3 py-2 border border-gray-300 rounded-lg outline-none bg-white text-gray-700 " +
@@ -18,6 +19,7 @@ const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Visiting", "Contract"];
 
 const emptyForm = {
+  photo: "",
   fullName: "",
   gender: "Male",
   dateOfBirth: "",
@@ -64,10 +66,14 @@ function Field({ label, required, className = "", children }) {
   );
 }
 
+// `onSave` saves to the server and throws if that fails.
 export default function DoctorForm({ doctor, departments, onSave, onCancel }) {
   const isEdit = Boolean(doctor);
   const [form, setForm] = useState(doctor ? { ...emptyForm, ...doctor } : emptyForm);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false); // picture is being processed
+  const [saving, setSaving] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -83,20 +89,27 @@ export default function DoctorForm({ doctor, departments, onSave, onCancel }) {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (form.workingDays.length === 0) {
       setError("Please select at least one working day.");
       return;
     }
     setError("");
-    onSave({
-      ...form,
-      fullName: form.fullName.trim(),
-      specialization: form.specialization.trim(),
-      experience: Number(form.experience),
-      consultationFee: Number(form.consultationFee),
-    });
+    setSaving(true);
+    setSubmitError("");
+    try {
+      await onSave({
+        ...form,
+        fullName: form.fullName.trim(),
+        specialization: form.specialization.trim(),
+        experience: Number(form.experience),
+        consultationFee: Number(form.consultationFee),
+      });
+    } catch (err) {
+      setSubmitError(err.message || "Could not save the doctor.");
+      setSaving(false);
+    }
   };
 
   return (
@@ -119,6 +132,15 @@ export default function DoctorForm({ doctor, departments, onSave, onCancel }) {
 
         <form onSubmit={handleSubmit} className="flex flex-col min-h-0">
           <div className="overflow-y-auto p-6 space-y-8">
+            {/* Profile picture */}
+            <PhotoUpload
+              value={form.photo}
+              onChange={(photo) => setForm((prev) => ({ ...prev, photo }))}
+              onBusyChange={setBusy}
+              name={form.fullName}
+              variant="doctor"
+            />
+
             {/* Personal */}
             <Section icon={faUser} title="Personal Information">
               <Field label="Full Name" required className="md:col-span-2">
@@ -359,6 +381,12 @@ export default function DoctorForm({ doctor, departments, onSave, onCancel }) {
                 </select>
               </Field>
             </Section>
+
+            {submitError && (
+              <p className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 text-sm">
+                {submitError}
+              </p>
+            )}
           </div>
 
           {/* Footer */}
@@ -372,10 +400,11 @@ export default function DoctorForm({ doctor, departments, onSave, onCancel }) {
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-600 text-white flex items-center gap-2 cursor-pointer"
+              disabled={busy || saving}
+              className="px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-600 text-white flex items-center gap-2 cursor-pointer disabled:opacity-60"
             >
               <FontAwesomeIcon icon={faFloppyDisk} />
-              {isEdit ? "Update Doctor" : "Save Doctor"}
+              {saving ? "Saving..." : isEdit ? "Update Doctor" : "Save Doctor"}
             </button>
           </div>
         </form>

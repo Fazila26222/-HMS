@@ -1,7 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faXmark,
-  faUserDoctor,
   faPenToSquare,
   faGraduationCap,
   faStethoscope,
@@ -16,6 +15,7 @@ import {
   faIdBadge,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
+import ProfileImage from "../../../components/ProfileImage.jsx";
 
 const formatDate = (value) =>
   value
@@ -72,9 +72,13 @@ export default function DoctorInfoCard({ doctor, onClose, onEdit }) {
         <div className="overflow-y-auto p-6 space-y-8">
           {/* Identity */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="w-20 h-20 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center text-4xl">
-              <FontAwesomeIcon icon={faUserDoctor} />
-            </div>
+            <ProfileImage
+              photo={d.photo}
+              name={d.fullName}
+              size={96}
+              variant="doctor"
+              className="ring-2 ring-gray-200"
+            />
             <div>
               <h3 className="text-2xl font-bold text-gray-800">{d.fullName}</h3>
               <p className="text-gray-500">
@@ -126,7 +130,7 @@ export default function DoctorInfoCard({ doctor, onClose, onEdit }) {
           <Block title="Working Information">
             <InfoItem icon={faBriefcaseMedical} label="Employment Type" value={d.employmentType} />
             <InfoItem icon={faCalendarDays} label="Joining Date" value={formatDate(d.joiningDate)} />
-            <InfoItem icon={faCalendarDays} label="Working Days" value={d.workingDays.join(", ")} />
+            <InfoItem icon={faCalendarDays} label="Working Days" value={(d.workingDays ?? []).join(", ")} />
             <InfoItem icon={faClock} label="Working Hours" value={`${d.startTime} - ${d.endTime}`} />
           </Block>
         </div>

@@ -5,6 +5,7 @@ import {
   faTrash,
   faUserDoctor,
 } from "@fortawesome/free-solid-svg-icons";
+import ProfileImage from "../../../components/ProfileImage.jsx";
 
 export default function DoctorTable({ doctors, onView, onEdit, onDelete }) {
   return (
@@ -43,9 +44,12 @@ export default function DoctorTable({ doctors, onView, onEdit, onDelete }) {
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center">
-                        <FontAwesomeIcon icon={faUserDoctor} />
-                      </div>
+                      <ProfileImage
+                        photo={doctor.photo}
+                        name={doctor.fullName}
+                        size={36}
+                        variant="doctor"
+                      />
                       <span className="text-gray-800 font-medium">
                         {doctor.fullName}
                       </span>
